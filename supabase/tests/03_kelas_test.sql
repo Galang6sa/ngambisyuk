@@ -45,3 +45,10 @@ begin
   assert n = 1, 'komting boleh hapus';
 end $$;
 rollback;
+
+-- Data tetap untuk 02_sync_vs_rls.py: satu kelas, dua anggota, sisanya orang luar.
+insert into public.classes (id, name, code, owner)
+  select '00000000-0000-0000-0000-0000000000c1', 'TI B', 'SINKRON1', id from public.profiles order by id limit 1;
+insert into public.class_members (class_id, user_id, display_name)
+  select '00000000-0000-0000-0000-0000000000c1', id, 'uji' from public.profiles order by id limit 2;
+insert into public.class_tasks (class_id, title) values ('00000000-0000-0000-0000-0000000000c1', 'Uji sinkron');

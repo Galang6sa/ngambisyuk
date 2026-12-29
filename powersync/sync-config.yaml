@@ -19,8 +19,16 @@ with:
   my_teams: SELECT team_id FROM team_members WHERE user_id = auth.user_id() AND status = 'aktif'
   my_card_access: SELECT card_id FROM card_access WHERE user_id = auth.user_id()
   my_card_access_teams: SELECT team_id FROM card_access WHERE user_id = auth.user_id()
+  my_classes: SELECT class_id FROM class_members WHERE user_id = auth.user_id()
 
 streams:
+  data_kelas:
+    auto_subscribe: true
+    queries:
+      - SELECT * FROM classes WHERE id IN my_classes
+      - SELECT * FROM class_members WHERE class_id IN my_classes
+      - SELECT * FROM class_tasks WHERE class_id IN my_classes
+
   # Data pribadi: profil sendiri, card yang di-pin, dan keanggotaan sendiri
   # (termasuk yang sudah "keluar", supaya app tahu statusnya).
   milik_saya:

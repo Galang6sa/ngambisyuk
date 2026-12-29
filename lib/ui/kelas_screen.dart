@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -42,38 +43,45 @@ class KelasScreen extends StatefulWidget {
 class _KelasScreenState extends State<KelasScreen> {
   List<Map<String, dynamic>> _classes = [];
   Map<String, dynamic> _local = {};
-  String? _error;
+  StreamSubscription<dynamic>? _watch;
 
   List<dynamic> get _todos => _local.putIfAbsent('todos', () => <dynamic>[]) as List<dynamic>;
 
   @override
   void initState() {
     super.initState();
-    _reload();
+    Pribadi.load().then((data) {
+      if (mounted) setState(() => _local = data);
+    });
+    // Dibaca dari database di HP, jadi tetap tampil tanpa internet.
+    _watch = db
+        .watch('SELECT * FROM classes ORDER BY created_at', triggerOnTables: {'classes', 'class_members', 'class_tasks'})
+        .asyncMap((classes) async => [
+              for (final k in classes)
+                <String, dynamic>{
+                  ...k,
+                  'class_members':
+                      await db.getAll('SELECT * FROM class_members WHERE class_id = ?', [k['id']]),
+                  'class_tasks': await db
+                      .getAll('SELECT * FROM class_tasks WHERE class_id = ? ORDER BY due IS NULL, due', [k['id']]),
+                },
+            ])
+        .listen((rows) {
+      if (mounted) setState(() => _classes = rows);
+    });
   }
 
-  Future<void> _reload() async {
-    try {
-      _local = await Pribadi.load();
-      if (mounted) setState(() {});
-      final rows = await supabase.from('classes').select('*, class_members(*), class_tasks(*)').order('created_at');
-      if (mounted) {
-        setState(() {
-          _classes = rows;
-          _error = null;
-        });
-      }
-    } catch (e) {
-      if (mounted) setState(() => _error = 'Kelas belum bisa dimuat (butuh internet).');
-    }
+  @override
+  void dispose() {
+    _watch?.cancel();
+    super.dispose();
   }
 
   Future<void> _run(Future<dynamic> Function() action) async {
     try {
       await action();
-      await _reload();
     } catch (e) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Gagal: $e')));
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Gagal (perubahan kelas butuh internet): $e')));
     }
   }
 
@@ -196,13 +204,10 @@ class _KelasScreenState extends State<KelasScreen> {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
-      child: RefreshIndicator(
-        onRefresh: _reload,
-        child: ListView(
+      child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 120),
           children: [
             Text('Kelas', style: Theme.of(context).textTheme.headlineSmall),
-            if (_error != null) Text(_error!),
             for (final k in _classes) _class(k),
             Wrap(spacing: 8, children: [
               FilledButton(onPressed: () => _enter(create: true), child: const Text('Buat kelas')),
@@ -253,7 +258,6 @@ class _KelasScreenState extends State<KelasScreen> {
               child: const Text('Tambah to-do'),
             ),
           ],
-        ),
       ),
     );
   }

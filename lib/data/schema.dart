@@ -25,6 +25,14 @@ final schema = Schema([
     Column.text('created_at'),
     Column.text('updated_at'),
   ]),
+  Table('classes', [Column.text('name'), Column.text('code'), Column.text('owner'), Column.text('created_at')]),
+  Table('class_members', [
+    Column.text('class_id'),
+    Column.text('user_id'),
+    Column.text('display_name'),
+    Column.integer('group_no'),
+  ]),
+  Table('class_tasks', [Column.text('class_id'), Column.text('title'), Column.text('due'), Column.text('created_at')]),
   Table('team_members', [
     Column.text('team_id'),
     Column.text('user_id'),
