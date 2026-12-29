@@ -152,7 +152,7 @@ class _TeamFolder extends StatelessWidget {
         const SizedBox(height: 4),
         Text(
           [
-            '$active lomba aktif',
+            '$active proyek aktif',
             if (wins > 0) '$wins prestasi',
           ].join(' · '),
           style: context.tt.bodySmall?.copyWith(color: fg.withValues(alpha: 0.75)),
@@ -179,7 +179,7 @@ class _SharedCards extends StatelessWidget {
         final shared = cards.where((c) => c['my_role'] == 'tamu' || c['my_role'] == 'pembimbing').toList();
         if (shared.isEmpty) return const SizedBox.shrink();
         return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          SectionTitle('Lomba dari tim lain', count: shared.length),
+          SectionTitle('Proyek dari tim lain', count: shared.length),
           for (final c in shared)
             Padding(
               padding: const EdgeInsets.only(bottom: 10),
@@ -398,8 +398,8 @@ class _TeamScreenState extends State<TeamScreen> {
                           const EmptyState(
                             pose: Pose.mikir,
                             who: Cast.semi,
-                            title: 'Belum ada lomba',
-                            message: 'Tambahkan lomba yang sedang diincar tim ini lewat tombol di bawah.',
+                            title: 'Belum ada proyek',
+                            message: 'Tambahkan proyek yang sedang diincar tim ini lewat tombol di bawah.',
                           )
                         else if (list.isEmpty)
                           EmptyState(
@@ -407,7 +407,7 @@ class _TeamScreenState extends State<TeamScreen> {
                             pose: Pose.tidur,
                             who: Cast.semi,
                             title: 'Kosong',
-                            message: _filter == _TeamFilter.arsip ? 'Belum ada lomba yang diarsipkan.' : 'Belum ada lomba di sini.',
+                            message: _filter == _TeamFilter.arsip ? 'Belum ada proyek yang diarsipkan.' : 'Belum ada proyek di sini.',
                           )
                         else
                           for (var i = 0; i < list.length; i++)
@@ -441,7 +441,7 @@ class _TeamScreenState extends State<TeamScreen> {
                           border: Border.all(color: hc.paper, width: 4),
                         ),
                         child: PillButton(
-                          label: 'Lomba baru',
+                          label: 'Proyek baru',
                           icon: Icons.add_rounded,
                           kind: PillKind.accent,
                           large: true,
@@ -589,7 +589,7 @@ class _MembersScreenState extends State<MembersScreen> {
     final ok = await confirmDialog(
       context,
       title: 'Keluar dari tim?',
-      message: 'Kamu tidak bisa melihat lomba tim ini lagi sampai bergabung kembali.',
+      message: 'Kamu tidak bisa melihat proyek tim ini lagi sampai bergabung kembali.',
       confirm: 'Keluar dari tim',
       pose: Pose.panik,
       who: Cast.semi,

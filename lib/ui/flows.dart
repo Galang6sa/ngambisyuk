@@ -31,20 +31,20 @@ Future<void> openTeam(BuildContext context, String teamId) =>
 Future<void> runPanelAction(BuildContext context, String action) async {
   switch (action) {
     case 'tugas':
-      final card = await pickLomba(context, title: 'Tugas baru untuk lomba mana?');
+      final card = await pickLomba(context, title: 'Tugas baru untuk proyek mana?');
       if (card != null && context.mounted) {
         await openNewTaskSheet(context, cardId: card['id'] as String, teamId: card['team_id'] as String);
       }
     case 'unggah':
-      final card = await pickLomba(context, title: 'Unggah ke lomba mana?');
+      final card = await pickLomba(context, title: 'Unggah ke proyek mana?');
       if (card != null && context.mounted) {
         await uploadChoiceFlow(context, cardId: card['id'] as String, teamId: card['team_id'] as String);
       }
     case 'catatan':
-      final card = await pickLomba(context, title: 'Catatan untuk lomba mana?');
+      final card = await pickLomba(context, title: 'Catatan untuk proyek mana?');
       if (card != null && context.mounted) await openCard(context, card['id'] as String, tab: cardTabNotes);
     case 'todo_ai':
-      final card = await pickLomba(context, title: 'Susun to-do untuk lomba mana?');
+      final card = await pickLomba(context, title: 'Susun to-do untuk proyek mana?');
       if (card != null && context.mounted) await openTodoAi(context, card['id'] as String);
     case 'lomba':
       await startNewCard(context);
@@ -78,7 +78,7 @@ Future<Map<String, dynamic>?> pickLomba(BuildContext context, {required String t
       for (final c in sorted)
         SheetOption(
           c['id'] as String,
-          c['title'] as String? ?? 'Lomba',
+          c['title'] as String? ?? 'Proyek',
           kindVisual(c['kind'] as String?).icon,
           subtitle: c['id'] == last ? 'Terakhir dibuka · ${c['team_name'] ?? 'Tim'}' : c['team_name'] as String?,
           tone: kindVisual(c['kind'] as String?).tone,
@@ -147,7 +147,7 @@ Future<void> startNewCard(BuildContext context, {String? teamId, bool withImport
     final create = await confirmDialog(
       context,
       title: 'Buat tim dulu',
-      message: 'Setiap lomba milik satu tim, supaya tugas dan catatannya bisa dibagi.',
+      message: 'Setiap proyek milik satu tim, supaya tugas dan catatannya bisa dibagi.',
       confirm: 'Buat tim',
       danger: false,
       pose: Pose.mikir,

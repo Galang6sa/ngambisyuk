@@ -208,7 +208,7 @@ class _ImportGuidebookScreenState extends State<ImportGuidebookScreen> with Widg
                   padding: const EdgeInsets.fromLTRB(14, 6, 8, 6),
                   child: Row(children: [
                     Expanded(
-                      child: Text('Ganti tahapan lomba dengan tahapan dari guidebook',
+                      child: Text('Ganti tahapan proyek dengan tahapan dari guidebook',
                           style: context.tt.bodyMedium),
                     ),
                     Switch(value: _replaceStages, onChanged: (v) => setState(() => _replaceStages = v)),
@@ -217,7 +217,7 @@ class _ImportGuidebookScreenState extends State<ImportGuidebookScreen> with Widg
               ],
               const SizedBox(height: 16),
               PillButton(
-                label: widget.cardId == null ? 'Pakai hasil ini' : 'Terapkan ke lomba',
+                label: widget.cardId == null ? 'Pakai hasil ini' : 'Terapkan ke proyek',
                 icon: Icons.check_rounded,
                 kind: PillKind.accent,
                 large: true,

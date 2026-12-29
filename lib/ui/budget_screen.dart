@@ -62,7 +62,7 @@ class BudgetScreen extends StatelessWidget {
                   ),
               ]),
               const SizedBox(height: 12),
-              Text('Dana lomba', style: context.tt.displayLarge),
+              Text('Dana proyek', style: context.tt.displayLarge),
               const SizedBox(height: 4),
               Text(
                 'Rencana anggaran (RAB) ${card?['title'] ?? ''}. Tersimpan otomatis dan dipakai di proposal serta laporan.',

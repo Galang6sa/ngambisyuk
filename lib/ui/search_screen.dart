@@ -43,7 +43,7 @@ class _SearchScreenState extends State<SearchScreen> {
   }
 
   static const _types = {
-    'lomba': ('Lomba', Icons.emoji_events_rounded, Tone.blue),
+    'lomba': ('Proyek', Icons.emoji_events_rounded, Tone.blue),
     'tugas': ('Tugas', Icons.task_alt_rounded, Tone.lime),
     'catatan': ('Catatan', Icons.sticky_note_2_rounded, Tone.lavender),
     'berkas': ('Berkas', Icons.description_rounded, Tone.lavender),
@@ -67,7 +67,7 @@ class _SearchScreenState extends State<SearchScreen> {
                   autofocus: true,
                   textInputAction: TextInputAction.search,
                   style: context.tt.bodyLarge,
-                  decoration: fieldDecoration(context, hint: 'Cari lomba, tugas, catatan, berkas…', prefixIcon: const Icon(Icons.search_rounded)),
+                  decoration: fieldDecoration(context, hint: 'Cari proyek, tugas, catatan, berkas…', prefixIcon: const Icon(Icons.search_rounded)),
                   onChanged: _changed,
                 ),
               ),

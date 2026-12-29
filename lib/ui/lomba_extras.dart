@@ -496,7 +496,7 @@ Future<String?> duplicateLombaFlow(BuildContext context, {required String cardId
   final teams = (await teamRepo.watchMyTeams().first).where((t) => t['id'] != null).toList();
   if (!context.mounted) return null;
   if (teams.isEmpty) {
-    showMessage(context, 'Kamu perlu jadi anggota tim untuk menduplikat lomba');
+    showMessage(context, 'Kamu perlu jadi anggota tim untuk menduplikat proyek');
     return null;
   }
   String? teamId = teams.length == 1 ? teams.first['id'] as String : null;
@@ -517,7 +517,7 @@ Future<String?> duplicateLombaFlow(BuildContext context, {required String cardId
   final ok = await runAction(
     context,
     () async => newId = await lombaExtras.duplicate(sourceCardId: cardId, teamId: target),
-    success: 'Lomba disalin. Atur tanggal tahapan yang baru.',
+    success: 'Proyek disalin. Atur tanggal tahapan yang baru.',
   );
   return ok ? newId : null;
 }

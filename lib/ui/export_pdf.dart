@@ -203,7 +203,7 @@ class _ExportPdfScreenState extends State<ExportPdfScreen> {
     final ok = await runAction(
       context,
       () => reportRepo.setTeamReport(_teamId, signers: _signers),
-      success: 'Jadi bawaan tim. Lomba lain di tim ini memakai susunan yang sama.',
+      success: 'Jadi bawaan tim. Proyek lain di tim ini memakai susunan yang sama.',
     );
     if (ok) await _load(keepInputs: true);
   }
@@ -316,7 +316,7 @@ class _ExportPdfScreenState extends State<ExportPdfScreen> {
           _choice(
             value: PdfKind.laporan,
             group: _kind,
-            title: 'Laporan lomba (LPJ/SKPI)',
+            title: 'Laporan proyek (LPJ/SKPI)',
             subtitle: 'Identitas, tim, kronologi, capaian, ringkasan SKPI, pengesahan',
             icon: Icons.description_rounded,
             tone: Tone.blue,
@@ -361,7 +361,7 @@ class _ExportPdfScreenState extends State<ExportPdfScreen> {
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text(institution.isEmpty ? 'Nama institusi belum diisi' : institution, style: context.tt.titleSmall),
                     Text(
-                      _isLeader ? 'Ketuk logo atau ubah nama. Dipakai semua lomba di tim ini.' : 'Diatur ketua tim, dipakai semua lomba tim.',
+                      _isLeader ? 'Ketuk logo atau ubah nama. Dipakai semua proyek di tim ini.' : 'Diatur ketua tim, dipakai semua proyek tim.',
                       style: context.tt.bodySmall?.copyWith(color: hc.ink3),
                     ),
                   ]),
@@ -370,13 +370,13 @@ class _ExportPdfScreenState extends State<ExportPdfScreen> {
               ]),
               const SizedBox(height: 8),
               Text(
-                'Sampul memakai logo institusi di kiri dan logo lomba atau tim di kanan. Kalau hanya ada satu, logonya di tengah.',
+                'Sampul memakai logo institusi di kiri dan logo proyek atau tim di kanan. Kalau hanya ada satu, logonya di tengah.',
                 style: context.tt.bodySmall?.copyWith(color: hc.ink3),
               ),
             ]),
           ),
           const SectionTitle('Isian dokumen'),
-          Text('Tingkat lomba', style: context.tt.labelLarge),
+          Text('Tingkat proyek', style: context.tt.labelLarge),
           const SizedBox(height: 6),
           Wrap(spacing: 8, runSpacing: 8, children: [
             for (final e in tingkatLabels.entries)
@@ -389,12 +389,12 @@ class _ExportPdfScreenState extends State<ExportPdfScreen> {
           const SizedBox(height: 14),
           _field(_kampus, 'Kampus, sekolah, atau ormawa', 'Mis. BEM Universitas Negeri Surabaya'),
           _field(_kota, 'Kota (untuk tanggal pengesahan)', 'Mis. Surabaya'),
-          _field(_lokasi, 'Tempat lomba', 'Mis. Daring, atau Universitas X, Malang'),
+          _field(_lokasi, 'Tempat proyek', 'Mis. Daring, atau Universitas X, Malang'),
           if (_kind == PdfKind.proposal) _field(_kepada, 'Ditujukan kepada', 'Mis. Wakil Rektor III Bidang Kemahasiswaan'),
           SectionTitle('Tanda tangan', count: _signers.length, action: '+ Penanda tangan', onAction: () => _editSigner()),
           Text(
             _signersOwn
-                ? 'Susunan khusus lomba ini.'
+                ? 'Susunan khusus proyek ini.'
                 : (decodeSigners(_card['team_signers']).isNotEmpty ? 'Memakai bawaan tim.' : 'Susunan sederhana. Ketuk untuk mengubah.'),
             style: context.tt.bodySmall?.copyWith(color: hc.ink3),
           ),
@@ -467,7 +467,7 @@ class _ExportPdfScreenState extends State<ExportPdfScreen> {
           if (!widget.canSave)
             Padding(
               padding: const EdgeInsets.only(bottom: 10),
-              child: Text('Isian ini tidak disimpan ke lomba (lomba diarsipkan atau kamu pembimbing).',
+              child: Text('Isian ini tidak disimpan ke proyek (proyek diarsipkan atau kamu pembimbing).',
                   style: context.tt.bodySmall?.copyWith(color: hc.ink3)),
             ),
           PillButton(
@@ -480,7 +480,7 @@ class _ExportPdfScreenState extends State<ExportPdfScreen> {
             onPressed: _busy ? null : _generate,
           ),
           const SizedBox(height: 8),
-          Text('Data diambil dari lomba ini: tahapan, tim, pembimbing, keputusan, berkas, kriteria, dan hadiah.',
+          Text('Data diambil dari proyek ini: tahapan, tim, pembimbing, keputusan, berkas, kriteria, dan hadiah.',
               textAlign: TextAlign.center, style: context.tt.bodySmall?.copyWith(color: hc.ink3)),
         ]),
       ),

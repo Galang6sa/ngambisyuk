@@ -21,7 +21,7 @@ library;
   }
   if (today.isEmpty && overdue == 0 && near.isEmpty) return null;
   final title = today.isEmpty
-      ? (overdue > 0 ? '$overdue tugas lewat tenggat' : 'Tahap lomba sudah dekat')
+      ? (overdue > 0 ? '$overdue tugas lewat tenggat' : 'Tahap proyek sudah dekat')
       : '${today.length} tugas bertenggat hari ini';
   final parts = [
     if (today.isNotEmpty) today.take(3).join(', ') + (today.length > 3 ? ', +${today.length - 3} lagi' : ''),

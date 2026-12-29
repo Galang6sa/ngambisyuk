@@ -51,8 +51,8 @@ class _IntroScreenState extends State<IntroScreen> {
       Cast.koko,
       Pose.senang,
       Tone.coral,
-      'Aku Koko, si kartu lomba',
-      'Setiap lomba punya halaman sendiri: tahapan, tugas, berkas, catatan, dan keputusan. Tidak tenggelam di grup chat.',
+      'Aku Koko, si kartu proyek',
+      'Setiap proyek punya halaman sendiri: tahapan, tugas, berkas, catatan, dan keputusan. Tidak tenggelam di grup chat.',
     ),
     (
       Cast.semi,

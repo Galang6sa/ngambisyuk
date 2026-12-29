@@ -990,7 +990,7 @@ Future<String?> pickFolder(
     context,
     title: title,
     options: [
-      const SheetOption('', 'Berkas (akar lomba)', Icons.home_rounded, tone: Tone.blue),
+      const SheetOption('', 'Berkas (akar proyek)', Icons.home_rounded, tone: Tone.blue),
       for (final (f, depth) in ordered)
         SheetOption(
           f['id'] as String,

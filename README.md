@@ -1,4 +1,4 @@
-# Hihu Lomba
+# Ngambisyuk
 
 Aplikasi manajemen tim lomba: tujuan, tugas, timeline, dan keputusan tim di satu card lomba.
 Android dulu (Flutter), web untuk pembimbing menyusul sebagai web terpisah. Keputusan produk dan teknis ada di [docs/keputusan.md](docs/keputusan.md).
@@ -96,7 +96,7 @@ commit folder `android/` sendiri, workflow tetap memakainya dan hanya menjalanka
 - Status card dengan hasil wajib saat selesai, objektif, timeline tahapan (lolos/gugur)
 - To-do per kategori: penugasan, tenggat, centang, hapus; persyaratan selesai saat file atau link dilampirkan
 - Catatan dan keputusan (tidak bisa diedit, bisa disematkan)
-- **Simpan dari WhatsApp**: tahan pesan > Bagikan > Hihu Lomba > pilih card > simpan sebagai catatan/keputusan
+- **Simpan dari WhatsApp**: tahan pesan > Bagikan > Ngambisyuk > pilih card > simpan sebagai catatan/keputusan
 - Beranda "Hari ini": tugasku, deadline terdekat, card yang di-pin; bagian "Lomba dari tim lain" di tab Tim
 - Offline: semua di atas bisa dibaca dan ditulis tanpa sinyal (kecuali keanggotaan dan undangan); perubahan yang ditolak server dilaporkan ke pengguna
 - Banner versi baru dari GitHub Releases

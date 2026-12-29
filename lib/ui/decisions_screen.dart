@@ -44,10 +44,10 @@ class TeamDecisionsScreen extends StatelessWidget {
                     pose: Pose.mikir,
                     who: Cast.heksa,
                     title: 'Belum ada keputusan',
-                    message: 'Pilih jenis "Keputusan" saat menulis catatan di lomba supaya hasil rapat terkumpul di sini.',
+                    message: 'Pilih jenis "Keputusan" saat menulis catatan di proyek supaya hasil rapat terkumpul di sini.',
                   ),
                 for (final entry in groups.entries) ...[
-                  SectionTitle(entry.value.first['card_title'] as String? ?? 'Lomba', count: entry.value.length),
+                  SectionTitle(entry.value.first['card_title'] as String? ?? 'Proyek', count: entry.value.length),
                   for (final d in entry.value)
                     Padding(
                       padding: const EdgeInsets.only(bottom: 8),

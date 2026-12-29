@@ -269,7 +269,7 @@ class _Hero extends StatelessWidget {
     final spans = <InlineSpan>[];
     if (open == 0 && next == null) {
       if (activeCount == 0) {
-        spans.addAll([hi('Belum ada lomba berjalan.'), plain(' Tambah lomba lewat tombol +.')]);
+        spans.addAll([hi('Belum ada proyek berjalan.'), plain(' Tambah proyek lewat tombol +.')]);
       } else {
         spans.addAll([hi('Belum ada tugas untukmu.'), plain(' Tugas yang dibagi ke kamu muncul di sini.')]);
       }
@@ -442,7 +442,7 @@ class _StageNow extends StatelessWidget {
           const SizedBox(width: 12),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(s['card_title'] as String? ?? 'Lomba',
+              Text(s['card_title'] as String? ?? 'Proyek',
                   maxLines: 1, overflow: TextOverflow.ellipsis, style: context.tt.titleSmall),
               const SizedBox(height: 2),
               Text(
@@ -503,10 +503,10 @@ class _Unassigned extends StatelessWidget {
                   ? rows.first['id'] as String
                   : await showOptionsSheet<String>(
                       context,
-                      title: 'Bagi tugas di lomba mana?',
+                      title: 'Bagi tugas di proyek mana?',
                       options: [
                         for (final r in rows)
-                          SheetOption(r['id'] as String, r['title'] as String? ?? 'Lomba', Icons.emoji_events_rounded,
+                          SheetOption(r['id'] as String, r['title'] as String? ?? 'Proyek', Icons.emoji_events_rounded,
                               subtitle: '${asInt(r['n'])} tugas belum ada PJ', tone: Tone.coral),
                       ],
                     );
@@ -715,7 +715,7 @@ class _Welcome extends StatelessWidget {
         Text('Mulai dari tim', textAlign: TextAlign.center, style: context.tt.titleLarge),
         const SizedBox(height: 6),
         Text(
-          'Buat tim lalu bagikan kodenya, atau masukkan kode dari ketuamu. Lomba, tugas, dan deadline tim muncul di sini.',
+          'Buat tim lalu bagikan kodenya, atau masukkan kode dari ketuamu. Proyek, tugas, dan deadline tim muncul di sini.',
           textAlign: TextAlign.center,
           style: context.tt.bodyLarge?.copyWith(color: context.hc.ink3),
         ),
@@ -759,7 +759,7 @@ class _StartLomba extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 10),
-        PillButton(label: 'Tambah lomba', kind: PillKind.accent, onPressed: () => startNewCard(context)),
+        PillButton(label: 'Tambah proyek', kind: PillKind.accent, onPressed: () => startNewCard(context)),
       ]),
     );
   }

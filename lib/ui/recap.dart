@@ -55,7 +55,7 @@ Future<void> openYearRecap(BuildContext context) async {
   final years = await recapRepo.years();
   if (!context.mounted) return;
   if (years.isEmpty) {
-    showMessage(context, 'Belum ada lomba di timmu untuk dibuat recap.');
+    showMessage(context, 'Belum ada proyek di timmu untuk dibuat recap.');
     return;
   }
   final year = years.length == 1
@@ -386,7 +386,7 @@ String _resultWord(Object? result, Object? rank) => switch (result) {
 // ---------------------------------------------------------------------------
 
 List<RecapSlide> _lombaSlides(Map<String, dynamic> d) {
-  final title = d['title'] as String? ?? 'Lomba';
+  final title = d['title'] as String? ?? 'Proyek';
   final team = (d['team_name'] as String? ?? 'Tim').trim();
   final created = parseTime(d['created_at']) ?? DateTime.now();
   final finishedCard = d['status'] == 'selesai';
@@ -397,7 +397,7 @@ List<RecapSlide> _lombaSlides(Map<String, dynamic> d) {
   final done = asIntOf(d['task_done']);
   final total = asIntOf(d['task_total']);
   final win = d['result'] == 'juara' || d['result'] == 'finalis';
-  final kind = cardKindLabels[d['kind']] ?? 'Lomba';
+  final kind = cardKindLabels[d['kind']] ?? 'Proyek';
   final decision = (d['decision'] as String?)?.trim();
   final decisionBy = d['decision_by'] as String?;
   final decisionAt = parseTime(d['decision_at']);
@@ -421,12 +421,12 @@ List<RecapSlide> _lombaSlides(Map<String, dynamic> d) {
   final closing = switch (d['result']) {
     'juara' || 'finalis' => '$done tugas dan $decisions keputusan dalam $days hari.',
     'tidak_lolos' => stoppedAt != null
-        ? 'Berhenti di tahap $stoppedAt. Catatan dan berkasnya tetap tersimpan untuk lomba berikutnya.'
-        : 'Catatan dan berkasnya tetap tersimpan untuk lomba berikutnya.',
+        ? 'Berhenti di tahap $stoppedAt. Catatan dan berkasnya tetap tersimpan untuk proyek berikutnya.'
+        : 'Catatan dan berkasnya tetap tersimpan untuk proyek berikutnya.',
     'batal' => 'Dibatalkan setelah $days hari, dengan $done tugas sempat selesai.',
     _ => next != null
         ? 'Berikutnya ${next['title']}, ${formatDate(parseTime(next['due_at']))}.'
-        : (passed > 0 ? '$passed tahap sudah lolos sejauh ini.' : 'Lomba ini masih berjalan.'),
+        : (passed > 0 ? '$passed tahap sudah lolos sejauh ini.' : 'Proyek ini masih berjalan.'),
   };
 
   return [
@@ -729,7 +729,7 @@ List<RecapSlide> _yearSlides(Map<String, dynamic> d) {
   for (final l in lomba) {
     kinds.update(l['kind'] as String? ?? 'lainnya', (v) => v + 1, ifAbsent: () => 1);
   }
-  final badge = wins.isNotEmpty ? '${wins.length}× juara' : (finalis > 0 ? '$finalis× finalis' : '${lomba.length} lomba');
+  final badge = wins.isNotEmpty ? '${wins.length}× juara' : (finalis > 0 ? '$finalis× finalis' : '${lomba.length} proyek');
 
   return [
     // 1. Sampul.
@@ -758,10 +758,10 @@ List<RecapSlide> _yearSlides(Map<String, dynamic> d) {
       background: _blue,
       ink: _white,
       build: (context, t) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        _eyebrow(context, t, 'Lomba', _white.withValues(alpha: 0.8)),
+        _eyebrow(context, t, 'Proyek', _white.withValues(alpha: 0.8)),
         const Spacer(),
         _rise(t, 1, _hero(_Count(lomba.length, t: t, style: _big(context, _white, 168)))),
-        _rise(t, 1, Text('lomba diikuti bersama tim', style: _text(context, _white, size: 20, weight: FontWeight.w800))),
+        _rise(t, 1, Text('proyek diikuti bersama tim', style: _text(context, _white, size: 20, weight: FontWeight.w800))),
         const SizedBox(height: 24),
         for (final (i, e) in kinds.entries.indexed)
           _rise(

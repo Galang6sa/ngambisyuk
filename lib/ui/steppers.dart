@@ -401,7 +401,7 @@ class _NewLombaStepperState extends State<NewLombaStepper> {
       if (name != null && mounted) await runAction(context, () => templateRepo.rename(id, name));
     } else {
       final ok = await confirmDialog(context,
-          title: 'Hapus template "${row['name']}"?', message: 'Lomba yang sudah dibuat dari template ini tidak berubah.', confirm: 'Hapus');
+          title: 'Hapus template "${row['name']}"?', message: 'Proyek yang sudah dibuat dari template ini tidak berubah.', confirm: 'Hapus');
       if (!ok || !mounted) return;
       if (await runAction(context, () => templateRepo.delete(id), success: 'Template dihapus') && _templateId == id && mounted) {
         _setKind(_kind);
@@ -477,7 +477,7 @@ class _NewLombaStepperState extends State<NewLombaStepper> {
     return _StepFrame(
       step: 0,
       total: _total,
-      title: 'Lomba apa?',
+      title: 'Proyek apa?',
       subtitle: 'Jenisnya menentukan tahapan, tugas, dan persyaratan awal.',
       mascot: const Mascot(Pose.mikir, who: Cast.koko, size: 76),
       nextLabel: 'Lanjut',
@@ -557,7 +557,7 @@ class _NewLombaStepperState extends State<NewLombaStepper> {
           },
         ),
         const SizedBox(height: 20),
-        Text(_templateId == null ? 'Jenis lomba' : 'Atau pakai template bawaan', style: context.tt.titleSmall),
+        Text(_templateId == null ? 'Jenis proyek' : 'Atau pakai template bawaan', style: context.tt.titleSmall),
         const SizedBox(height: 8),
         for (final e in cardKindLabels.entries)
           Padding(
@@ -578,7 +578,7 @@ class _NewLombaStepperState extends State<NewLombaStepper> {
     return _StepFrame(
       step: 1,
       total: _total,
-      title: 'Detail lomba',
+      title: 'Detail proyek',
       subtitle: 'Cukup nama dulu; sisanya bisa dilengkapi nanti.',
       mascot: const Mascot(Pose.baca, who: Cast.koko, size: 76),
       nextLabel: 'Lanjut',
@@ -598,7 +598,7 @@ class _NewLombaStepperState extends State<NewLombaStepper> {
           autofocus: _title.text.isEmpty,
           textCapitalization: TextCapitalization.sentences,
           style: context.tt.bodyLarge,
-          decoration: fieldDecoration(context, label: 'Nama lomba', hint: 'Mis. LKTI OLIVIA 2027'),
+          decoration: fieldDecoration(context, label: 'Nama proyek', hint: 'Mis. LKTI OLIVIA 2027'),
         ),
         const SizedBox(height: 12),
         TextField(
@@ -793,7 +793,7 @@ class _NewLombaStepperState extends State<NewLombaStepper> {
       title: 'Siap?',
       subtitle: 'Semua bisa diubah lagi di halaman lomba.',
       mascot: const MascotGroup([(Cast.heksa, Pose.juara), (Cast.semi, Pose.senang), (Cast.koko, Pose.juara)], size: 96),
-      nextLabel: 'Buat lomba',
+      nextLabel: 'Buat proyek',
       busy: _busy,
       onBack: _busy ? null : _back,
       onNext: _busy ? null : _create,
@@ -803,7 +803,7 @@ class _NewLombaStepperState extends State<NewLombaStepper> {
           Text(_title.text.trim(), style: context.tt.titleLarge),
           const SizedBox(height: 6),
           Wrap(spacing: 6, runSpacing: 6, children: [
-            Tag(cardKindLabels[_kind] ?? 'Lomba', tone: kindVisual(_kind).tone, icon: kindVisual(_kind).icon),
+            Tag(cardKindLabels[_kind] ?? 'Proyek', tone: kindVisual(_kind).tone, icon: kindVisual(_kind).icon),
             if (team.isNotEmpty)
               Tag(team.first['name'] as String? ?? '',
                   leading: TeamAvatar(

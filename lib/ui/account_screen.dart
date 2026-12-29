@@ -185,7 +185,7 @@ class _AccountScreenState extends State<AccountScreen> with WidgetsBindingObserv
     final rows = await reportRepo.portfolio();
     if (!mounted) return;
     if (rows.isEmpty) {
-      showMessage(context, 'Belum ada lomba yang selesai. Tandai hasil lomba dulu di halaman lombanya.');
+      showMessage(context, 'Belum ada proyek yang selesai. Tandai hasil proyek dulu di halaman lombanya.');
       return;
     }
     File? file;
@@ -330,7 +330,7 @@ class _AccountScreenState extends State<AccountScreen> with WidgetsBindingObserv
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text('Recap tahunan', style: context.tt.titleMedium?.copyWith(color: hc.onAnchor)),
-                    Text('Lomba, hasil, tugas, dan rekan terbaik tahun ini dalam animasi.',
+                    Text('Proyek, hasil, tugas, dan rekan terbaik tahun ini dalam animasi.',
                         style: context.tt.bodySmall?.copyWith(color: hc.onAnchorMuted)),
                   ]),
                 ),
@@ -376,7 +376,7 @@ class _AccountScreenState extends State<AccountScreen> with WidgetsBindingObserv
                 icon: Icons.workspace_premium_rounded,
                 tone: Tone.lime,
                 title: 'Portofolio prestasi (PDF)',
-                subtitle: 'Semua lomba selesai milikmu, untuk SKPI, beasiswa, atau CV',
+                subtitle: 'Semua proyek selesai milikmu, untuk SKPI, beasiswa, atau CV',
                 onTap: _portfolio,
               ),
             ),
@@ -442,7 +442,7 @@ class _AccountScreenState extends State<AccountScreen> with WidgetsBindingObserv
                           tone: on ? Tone.lime : Tone.neutral,
                           title: on ? 'Pengingat nyala' : 'Pengingat mati',
                           subtitle: on
-                              ? 'Tugasmu dan tahap lomba, H-$days dan di hari-H'
+                              ? 'Tugasmu dan tahap proyek, H-$days dan di hari-H'
                               : 'Tidak ada pengingat dari HP ini',
                           trailing: Switch(
                             value: on,

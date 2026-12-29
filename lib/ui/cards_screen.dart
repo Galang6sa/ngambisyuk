@@ -118,9 +118,9 @@ class _CardsScreenState extends State<CardsScreen> {
                   child: Appear(
                     index: 0,
                     child: ScreenTitle(
-                      'Lomba',
+                      'Proyek',
                       trailing: [if (all.isNotEmpty) PickButton<Rec>(controller: _selection), const ProfileButton()],
-                      subtitle: all.isEmpty ? 'Belum ada lomba' : '$active aktif dari $teams tim · tahan lama untuk memilih',
+                      subtitle: all.isEmpty ? 'Belum ada proyek' : '$active aktif dari $teams tim · tahan lama untuk memilih',
                     ),
                   ),
                 ),
@@ -147,10 +147,10 @@ class _CardsScreenState extends State<CardsScreen> {
                         EmptyState(
                           pose: Pose.mikir,
                           who: Cast.koko,
-                          title: 'Belum ada lomba',
-                          message: 'Tambahkan lomba yang sedang diincar. Tahap, tugas, dan persyaratannya dibuat otomatis.',
+                          title: 'Belum ada proyek',
+                          message: 'Tambahkan proyek yang sedang diincar. Tahap, tugas, dan persyaratannya dibuat otomatis.',
                           action: PillButton(
-                            label: 'Lomba baru',
+                            label: 'Proyek baru',
                             icon: Icons.add_rounded,
                             kind: PillKind.accent,
                             onPressed: () => startNewCard(context),
@@ -164,7 +164,7 @@ class _CardsScreenState extends State<CardsScreen> {
                             pose: _filter == _Filter.selesai ? Pose.juara : Pose.tidur,
                             who: Cast.koko,
                             title: 'Kosong',
-                            message: 'Belum ada lomba dengan status "${_filterLabels[_filter]}".',
+                            message: 'Belum ada proyek dengan status "${_filterLabels[_filter]}".',
                           ),
                         )
                       else

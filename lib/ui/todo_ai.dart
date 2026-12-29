@@ -200,7 +200,7 @@ class _TodoAiScreenState extends State<TodoAiScreen> with WidgetsBindingObserver
             Text('Susun to-do dengan AI', style: context.tt.displayLarge),
             const SizedBox(height: 4),
             Text(
-              _card == null ? 'Memuat data lomba…' : 'Untuk ${_card!['title'] ?? 'lomba ini'}. Gratis, pakai akun AI-mu sendiri.',
+              _card == null ? 'Memuat data proyek…' : 'Untuk ${_card!['title'] ?? 'lomba ini'}. Gratis, pakai akun AI-mu sendiri.',
               style: context.tt.bodyMedium?.copyWith(color: hc.ink3),
             ),
             const SizedBox(height: 16),

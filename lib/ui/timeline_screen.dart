@@ -118,14 +118,14 @@ class _TimelineScreenState extends State<TimelineScreen> {
                 padding: const EdgeInsets.fromLTRB(hPage, 0, hPage, 8),
                 child: Text(
                   widget.cardId == null
-                      ? 'Jadwal resmi lomba dan rencana tim dalam satu kalender. Ketuk untuk membuka lombanya.'
-                      : 'Jadwal resmi lomba dan rencana tim dalam satu kalender. Ketuk untuk mengatur tanggal.',
+                      ? 'Jadwal resmi proyek dan rencana tim dalam satu kalender. Ketuk untuk membuka lombanya.'
+                      : 'Jadwal resmi proyek dan rencana tim dalam satu kalender. Ketuk untuk mengatur tanggal.',
                   style: context.tt.bodyMedium?.copyWith(color: hc.ink3),
                 ),
               ),
               PillRow(children: [
                 _LayerChip(
-                  label: 'Timeline lomba',
+                  label: 'Timeline proyek',
                   color: hc.tone(Tone.blue).strong,
                   on: _showLomba,
                   onTap: () => _toggle(lomba: true),
@@ -303,7 +303,7 @@ Future<void> _itemActions(BuildContext context, _Item item, bool showLomba) asyn
       if (item.assignee != null) 'PJ: ${item.assignee}',
     ].join('\n'),
     options: [
-      const SheetOption('open', 'Buka lomba', Icons.open_in_new_rounded, tone: Tone.blue),
+      const SheetOption('open', 'Buka proyek', Icons.open_in_new_rounded, tone: Tone.blue),
       if (item.stage)
         const SheetOption('period', 'Atur tanggal atau periode', Icons.date_range_rounded,
             subtitle: 'Mis. pendaftaran 7–14 Sep', tone: Tone.lime),
@@ -800,7 +800,7 @@ class _MonthCalendarState extends State<_MonthCalendar> {
       ),
       const SizedBox(height: 10),
       Wrap(spacing: 14, runSpacing: 6, children: [
-        _Legend(color: hc.tone(Tone.blue).strong, label: 'Tahap lomba'),
+        _Legend(color: hc.tone(Tone.blue).strong, label: 'Tahap proyek'),
         _Legend(color: hc.tone(Tone.lime).strong, label: 'Tugas'),
         _Legend(color: hc.tone(Tone.coral).strong, label: 'Lewat deadline'),
       ]),

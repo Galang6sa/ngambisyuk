@@ -79,7 +79,7 @@ class CardScreen extends StatelessWidget {
                     child: EmptyState(
                       pose: Pose.mikir,
                       who: Cast.koko,
-                      title: 'Lomba ini belum ada di HP',
+                      title: 'Proyek ini belum ada di HP',
                       message: 'Tunggu sinkron sebentar, atau lombanya sudah dihapus.',
                     ),
                   ),
@@ -148,31 +148,31 @@ class _CardView extends StatelessWidget {
     final guidebook = card['guidebook_url'] as String?;
     final choice = await showOptionsSheet<String>(
       context,
-      title: card['title'] as String? ?? 'Lomba',
+      title: card['title'] as String? ?? 'Proyek',
       message: 'Berkas, jadwal, dana, ekspor, dan undangan ada di baris pintasan di bawah judul.',
       options: [
-        const SheetOption('recap', 'Putar recap', Icons.auto_awesome_rounded, subtitle: 'Animasi perjalanan lomba ini', tone: Tone.lavender),
+        const SheetOption('recap', 'Putar recap', Icons.auto_awesome_rounded, subtitle: 'Animasi perjalanan proyek ini', tone: Tone.lavender),
         if (guidebook != null && guidebook.isNotEmpty)
           const SheetOption('guidebook', 'Buka guidebook', Icons.open_in_new_rounded, tone: Tone.blue),
         if (_canWrite)
           const SheetOption('import', 'Isi dari guidebook (AI)', Icons.auto_fix_high_rounded,
               subtitle: 'Tahapan, persyaratan, kriteria, hadiah', tone: Tone.lime),
         if (_canWrite)
-          const SheetOption('rename', 'Ganti nama lomba', Icons.edit_rounded, tone: Tone.blue),
-        if (_canWrite) const SheetOption('logo', 'Logo lomba', Icons.image_rounded),
-        if (_isMember) const SheetOption('duplicate', 'Duplikat lomba', Icons.copy_all_rounded, subtitle: 'Untuk lomba yang diikuti lagi'),
+          const SheetOption('rename', 'Ganti nama proyek', Icons.edit_rounded, tone: Tone.blue),
+        if (_canWrite) const SheetOption('logo', 'Logo proyek', Icons.image_rounded),
+        if (_isMember) const SheetOption('duplicate', 'Duplikat proyek', Icons.copy_all_rounded, subtitle: 'Untuk proyek yang diikuti lagi'),
         if (_isMember)
           const SheetOption('template', 'Simpan sebagai template tim', Icons.bookmark_add_rounded,
-              subtitle: 'Struktur lomba ini bisa dipakai saat membuat lomba baru'),
+              subtitle: 'Struktur proyek ini bisa dipakai saat membuat proyek baru'),
         if (_isMember || role == 'tamu')
           SheetOption(
             'archive',
-            _archived ? 'Pulihkan dari arsip' : 'Arsipkan lomba',
+            _archived ? 'Pulihkan dari arsip' : 'Arsipkan proyek',
             _archived ? Icons.unarchive_rounded : Icons.inventory_2_rounded,
             subtitle: _archived ? null : 'Jadi baca-saja, bisa dipulihkan kapan saja',
           ),
         if (isLeader && !waitingSync)
-          const SheetOption('trash', 'Hapus lomba', Icons.delete_outline_rounded,
+          const SheetOption('trash', 'Hapus proyek', Icons.delete_outline_rounded,
               subtitle: 'Ke tempat sampah, terhapus permanen setelah 30 hari', danger: true),
       ],
     );
@@ -192,7 +192,7 @@ class _CardView extends StatelessWidget {
       case 'logo':
         await logoFlow(context, hasLogo: card['logo_data'] != null, save: (data) => lombaExtras.setCardLogo(_cardId, data));
       case 'duplicate':
-        final id = await duplicateLombaFlow(context, cardId: _cardId, title: card['title'] as String? ?? 'Lomba');
+        final id = await duplicateLombaFlow(context, cardId: _cardId, title: card['title'] as String? ?? 'Proyek');
         if (id != null && context.mounted) await openCard(context, id);
       case 'template':
         final suggested = (card['title'] as String? ?? 'Template').replaceAll(RegExp(r'\s*\b(19|20)\d{2}\b'), '').trim();
@@ -206,7 +206,7 @@ class _CardView extends StatelessWidget {
         );
         if (name != null && context.mounted) {
           await runAction(context, () => templateRepo.saveFromCard(_cardId, name),
-              success: 'Template "$name" tersimpan. Pakai lewat + > Lomba baru.');
+              success: 'Template "$name" tersimpan. Pakai lewat + > Proyek baru.');
         }
       case 'calendar':
         await addToPhoneCalendarFlow(context, cardId: _cardId);
@@ -219,18 +219,18 @@ class _CardView extends StatelessWidget {
       case 'invite_tamu':
         await inviteToCard(context, teamId: _teamId, cardId: _cardId, kind: 'tamu');
       case 'rename':
-        final title = await askText(context, title: 'Ganti nama lomba', initial: card['title'] as String?, confirm: 'Simpan');
+        final title = await askText(context, title: 'Ganti nama proyek', initial: card['title'] as String?, confirm: 'Simpan');
         if (title != null && context.mounted) await runAction(context, () => cardRepo.rename(_cardId, title));
       case 'archive':
         final ok = await runAction(
           context,
           () => cardRepo.setArchived(_cardId, !_archived),
-          success: _archived ? 'Lomba dipulihkan' : 'Lomba diarsipkan',
+          success: _archived ? 'Proyek dipulihkan' : 'Proyek diarsipkan',
         );
         // Salinan berkas offline lomba yang diarsipkan dibersihkan.
         if (ok && !_archived) await offlineFiles.cleanUp();
       case 'trash':
-        final moved = await moveToTrashFlow(context, cardId: _cardId, title: card['title'] as String? ?? 'lomba ini');
+        final moved = await moveToTrashFlow(context, cardId: _cardId, title: card['title'] as String? ?? 'proyek ini');
         if (moved && context.mounted) Navigator.maybePop(context);
     }
   }
@@ -279,7 +279,7 @@ class _CardView extends StatelessWidget {
                     onTap: _canWrite
                         ? () => logoFlow(context, hasLogo: true, save: (data) => lombaExtras.setCardLogo(_cardId, data))
                         : null,
-                    semanticLabel: 'Logo lomba',
+                    semanticLabel: 'Logo proyek',
                     child: LogoBadge(data: card['logo_data'] as String?, size: 48, fallback: const SizedBox.shrink()),
                   ),
                   const SizedBox(width: 12),
@@ -306,7 +306,7 @@ class _CardView extends StatelessWidget {
                   role: role,
                   waitingSync: waitingSync,
                   onRestore: _archived && (_isMember || role == 'tamu')
-                      ? () => runAction(context, () => cardRepo.setArchived(_cardId, false), success: 'Lomba dipulihkan')
+                      ? () => runAction(context, () => cardRepo.setArchived(_cardId, false), success: 'Proyek dipulihkan')
                       : null,
                 ),
               ),
@@ -397,12 +397,12 @@ class _Shortcuts extends StatelessWidget {
   Future<void> _invite(BuildContext context) async {
     final kind = await showOptionsSheet<String>(
       context,
-      title: 'Undang ke lomba ini',
+      title: 'Undang ke proyek ini',
       options: const [
         SheetOption('pembimbing', 'Pembimbing', Icons.school_rounded,
             subtitle: 'Bisa membaca dan memberi masukan', tone: Tone.lavender),
         SheetOption('tamu', 'Tamu', Icons.person_add_alt_1_rounded,
-            subtitle: 'Orang luar tim yang ikut lomba ini saja', tone: Tone.lavender),
+            subtitle: 'Orang luar tim yang ikut proyek ini saja', tone: Tone.lavender),
       ],
     );
     if (kind != null && context.mounted) await inviteToCard(context, teamId: _teamId, cardId: _id, kind: kind);
@@ -437,20 +437,20 @@ class _RoleNote extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (IconData icon, Tone tone, String text) = archived
-        ? (Icons.inventory_2_rounded, Tone.neutral, 'Lomba ini diarsipkan dan hanya bisa dibaca.')
+        ? (Icons.inventory_2_rounded, Tone.neutral, 'Proyek ini diarsipkan dan hanya bisa dibaca.')
         : waitingSync
             ? (
                 Icons.sync_problem_rounded,
                 Tone.blue,
                 role == null
-                    ? 'Data tim lomba ini belum sampai di HP. Tunggu sinkron berhasil.'
-                    : 'Data tim belum sampai di HP. Isian lomba ini tersimpan di HP dan terkirim setelah sinkron berhasil.',
+                    ? 'Data tim proyek ini belum sampai di HP. Tunggu sinkron berhasil.'
+                    : 'Data tim belum sampai di HP. Isian proyek ini tersimpan di HP dan terkirim setelah sinkron berhasil.',
               )
             : role == 'pembimbing'
-                ? (Icons.school_rounded, Tone.lavender, 'Kamu pembimbing lomba ini: bisa membaca dan memberi masukan di Catatan.')
+                ? (Icons.school_rounded, Tone.lavender, 'Kamu pembimbing proyek ini: bisa membaca dan memberi masukan di Catatan.')
                 : role == 'tamu'
-                    ? (Icons.person_add_alt_1_rounded, Tone.lavender, 'Kamu tamu di lomba ini: bisa mengisi lomba ini saja.')
-                    : (Icons.lock_clock_rounded, Tone.coral, 'Aksesmu ke lomba ini sudah tidak aktif.');
+                    ? (Icons.person_add_alt_1_rounded, Tone.lavender, 'Kamu tamu di proyek ini: bisa mengisi proyek ini saja.')
+                    : (Icons.lock_clock_rounded, Tone.coral, 'Aksesmu ke proyek ini sudah tidak aktif.');
     final t = context.hc.tone(tone);
     return FlatCard(
       color: t.soft,
@@ -523,7 +523,7 @@ Future<void> inviteToCard(BuildContext context, {required String teamId, require
             large: true,
             expand: true,
             onPressed: () async {
-              final ok = await shareToWhatsApp(inviteMessage(what: 'sebagai $who lomba', codeOrToken: token!));
+              final ok = await shareToWhatsApp(inviteMessage(what: 'sebagai $who proyek', codeOrToken: token!));
               if (sheetContext.mounted) Navigator.pop(sheetContext);
               if (!ok && context.mounted) showMessage(context, 'WhatsApp tidak bisa dibuka');
             },
@@ -534,7 +534,7 @@ Future<void> inviteToCard(BuildContext context, {required String teamId, require
             kind: PillKind.soft,
             expand: true,
             onPressed: () async {
-              await Clipboard.setData(ClipboardData(text: inviteMessage(what: 'sebagai $who lomba', codeOrToken: token!)));
+              await Clipboard.setData(ClipboardData(text: inviteMessage(what: 'sebagai $who proyek', codeOrToken: token!)));
               if (sheetContext.mounted) Navigator.pop(sheetContext);
               if (context.mounted) showMessage(context, 'Undangan disalin');
             },
@@ -636,9 +636,9 @@ class _SummaryTab extends StatelessWidget {
             message: 'Langkah besar. Tercatat di prestasi tim.',
             group: [(Cast.semi, Pose.senang), (Cast.koko, Pose.senang)]);
       case 'tidak_lolos':
-        showMessage(context, 'Tercatat. Tulis pelajarannya di Catatan supaya lomba berikutnya lebih kuat.');
+        showMessage(context, 'Tercatat. Tulis pelajarannya di Catatan supaya proyek berikutnya lebih kuat.');
       default:
-        showMessage(context, 'Lomba ditandai selesai.');
+        showMessage(context, 'Proyek ditandai selesai.');
     }
   }
 
@@ -680,7 +680,7 @@ class _SummaryTab extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.only(bottom: 10),
                   child: Wrap(spacing: 6, runSpacing: 6, children: [
-                    Tag(cardKindLabels[card['kind']] ?? 'Lomba', tone: kind.tone, icon: kind.icon),
+                    Tag(cardKindLabels[card['kind']] ?? 'Proyek', tone: kind.tone, icon: kind.icon),
                     Tag(cardStatusLabels[status] ?? '', tone: statusVisual(status).tone, icon: statusVisual(status).icon),
                     if (card['team_name'] != null)
                       Tag(card['team_name'] as String,
@@ -695,7 +695,7 @@ class _SummaryTab extends StatelessWidget {
                 _ReadinessCard(
                   cardId: _cardId,
                   teamId: card['team_id'] as String,
-                  lomba: card['title'] as String? ?? 'Lomba',
+                  lomba: card['title'] as String? ?? 'Proyek',
                   readOnly: readOnly,
                 ),
                 if (status == 'selesai') ...[
@@ -709,7 +709,7 @@ class _SummaryTab extends StatelessWidget {
                       const SizedBox(width: 12),
                       Expanded(
                         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                          Text('Recap lomba ini', style: context.tt.titleMedium?.copyWith(color: context.hc.onAnchor)),
+                          Text('Recap proyek ini', style: context.tt.titleMedium?.copyWith(color: context.hc.onAnchor)),
                           Text('Putar animasi perjalanan tim, lalu bagikan.',
                               style: context.tt.bodySmall?.copyWith(color: context.hc.onAnchorMuted)),
                         ]),
@@ -747,7 +747,7 @@ class _SummaryTab extends StatelessWidget {
                           pose: Pose.mikir,
                           who: Cast.koko,
                           title: 'Belum ada tahap',
-                          message: 'Tambahkan tahap dari guidebook lomba, lengkap dengan deadline-nya.',
+                          message: 'Tambahkan tahap dari guidebook proyek, lengkap dengan deadline-nya.',
                         )
                       : FlatCard(
                           padding: const EdgeInsets.fromLTRB(14, 14, 14, 0),
@@ -755,7 +755,7 @@ class _SummaryTab extends StatelessWidget {
                             for (var i = 0; i < stages.length; i++)
                               _StageRow(
                                 stage: stages[i],
-                                cardTitle: card['title'] as String? ?? 'Lomba',
+                                cardTitle: card['title'] as String? ?? 'Proyek',
                                 first: i == 0,
                                 last: i == stages.length - 1,
                                 current: stages[i]['id'] == progress.stageId,
@@ -772,7 +772,7 @@ class _SummaryTab extends StatelessWidget {
                     onChange: readOnly ? null : (s) => _changeStatus(context, s),
                   ),
                 ),
-                const SectionTitle('Detail lomba'),
+                const SectionTitle('Detail proyek'),
                 Appear(
                   index: 2,
                   child: FlatCard(
@@ -1047,7 +1047,7 @@ class _ProgressHero extends StatelessWidget {
       return _AnchorBox(
         pose: pose,
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('Hasil lomba', style: context.tt.labelLarge?.copyWith(color: hc.onAnchorMuted)),
+          Text('Hasil proyek', style: context.tt.labelLarge?.copyWith(color: hc.onAnchorMuted)),
           const SizedBox(height: 4),
           Text(resultText(result, card['result_rank']), style: context.tt.displayMedium?.copyWith(color: Brand.lime)),
           const SizedBox(height: 6),
@@ -1344,7 +1344,7 @@ class _StageRow extends StatelessWidget {
         final goal = await askText(context, title: 'Goal tahap $title', initial: stage['goal'] as String?, maxLines: 3);
         if (goal != null && context.mounted) await runAction(context, () => taskRepo.setStageGoal(id, goal));
       case 'calendar':
-        await runAction(context, () => addToCalendar(title: '$title · $cardTitle', start: due!, details: 'Deadline tahap lomba'));
+        await runAction(context, () => addToCalendar(title: '$title · $cardTitle', start: due!, details: 'Deadline tahap proyek'));
       case 'alarm':
         await runAction(context, () => setAlarmBefore(due!, 'Deadline: $title'));
       case 'rename':
@@ -1366,7 +1366,7 @@ class _StageRow extends StatelessWidget {
         }
       case 'gugur':
         await runAction(context, () => taskRepo.setStageOutcome(id, 'gugur'),
-            success: 'Tercatat. Jangan lupa tandai hasil akhir lomba ini.');
+            success: 'Tercatat. Jangan lupa tandai hasil akhir proyek ini.');
       case 'reset':
         await runAction(context, () => taskRepo.setStageOutcome(id, null));
     }
@@ -1551,7 +1551,7 @@ class _PeopleSection extends StatelessWidget {
           if (people.isEmpty)
             Text(
               canManage
-                  ? 'Pembimbing bisa membaca dan memberi masukan. Tamu adalah orang luar tim yang ikut lomba ini saja.'
+                  ? 'Pembimbing bisa membaca dan memberi masukan. Tamu adalah orang luar tim yang ikut proyek ini saja.'
                   : 'Belum ada pembimbing atau tamu.',
               style: context.tt.bodyMedium?.copyWith(color: hc.ink3),
             )
@@ -1580,7 +1580,7 @@ class _PeopleSection extends StatelessWidget {
                             final ok = await confirmDialog(
                               context,
                               title: 'Cabut akses ${p['display_name'] ?? ''}?',
-                              message: 'Dia tidak bisa membuka lomba ini lagi. Tugas tamu yang belum selesai menjadi belum ditugaskan.',
+                              message: 'Dia tidak bisa membuka proyek ini lagi. Tugas tamu yang belum selesai menjadi belum ditugaskan.',
                               confirm: 'Cabut akses',
                             );
                             if (ok && context.mounted) {
@@ -1782,7 +1782,7 @@ class _TasksTabState extends State<_TasksTab> {
     if (!ok || !mounted || !done) return;
     if (openInCard == 1) {
       await showCelebration(context,
-          title: 'Semua tugas beres!', message: 'Lomba ini tidak punya tugas terbuka lagi.', who: Cast.koko);
+          title: 'Semua tugas beres!', message: 'Proyek ini tidak punya tugas terbuka lagi.', who: Cast.koko);
     } else {
       showMessage(context, 'Tugas selesai', actionLabel: 'Batal', onAction: () => taskRepo.setDone(id, false));
     }
@@ -1822,7 +1822,7 @@ class _TasksTabState extends State<_TasksTab> {
       case 'attach':
         await attachFlow(context, cardId: widget.cardId, teamId: widget.teamId, taskId: id, title: title);
       case 'calendar':
-        await runAction(context, () => addToCalendar(title: title, start: due!, details: 'Tenggat tugas lomba'));
+        await runAction(context, () => addToCalendar(title: title, start: due!, details: 'Tenggat tugas proyek'));
       case 'alarm':
         await runAction(context, () => setAlarmBefore(due!, 'Tenggat: $title'));
       case 'review':

@@ -146,7 +146,7 @@ List<BulkAction<Rec>> lombaActions() {
       single: true,
       when: (items) => items.first['my_role'] == 'anggota',
       run: (context, items) async {
-        final id = await duplicateLombaFlow(context, cardId: items.first['id'] as String, title: items.first['title'] as String? ?? 'Lomba');
+        final id = await duplicateLombaFlow(context, cardId: items.first['id'] as String, title: items.first['title'] as String? ?? 'Proyek');
         if (id != null && context.mounted) await openCard(context, id);
         return true;
       },
@@ -224,7 +224,7 @@ List<BulkAction<Rec>> teamActions() {
         final ok = await confirmDialog(
           context,
           title: 'Keluar dari ${_count(items, 'tim')}?',
-          message: 'Kamu tidak bisa melihat lomba tim itu lagi sampai bergabung kembali.',
+          message: 'Kamu tidak bisa melihat proyek tim itu lagi sampai bergabung kembali.',
           confirm: 'Keluar',
           pose: Pose.panik,
           who: Cast.semi,
@@ -242,7 +242,7 @@ Future<bool> disbandTeamFlow(BuildContext context, {required String teamId, requ
   final sure = await confirmDialog(
     context,
     title: 'Bubarkan tim "$name"?',
-    message: 'Semua lomba, tugas, catatan, polling, folder, dan berkas tim ini terhapus permanen untuk semua anggota. '
+    message: 'Semua proyek, tugas, catatan, polling, folder, dan berkas tim ini terhapus permanen untuk semua anggota. '
         'Tidak bisa dibatalkan. Kalau hanya ingin berhenti, pilih "Keluar dari tim".',
     confirm: 'Lanjut',
     pose: Pose.panik,

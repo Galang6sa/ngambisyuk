@@ -53,7 +53,7 @@ void main() {
     expect(ReportMeta.decode('{"layout":"aneh"}').layout, PdfLayout.modern);
   });
 
-  test('urutan penanda tangan: lomba, bawaan tim, lalu sederhana', () {
+  test('urutan penanda tangan: proyek, bawaan tim, lalu sederhana', () {
     const own = [Signer(jabatan: 'Kepala Sekolah', kelompok: 'menyetujui')];
     const team = [Signer(jabatan: 'Ketua Tim'), Signer(jabatan: 'Pembina OSIS', kelompok: 'mengetahui')];
     expect(resolveSigners(own: own, teamDefault: team, kepada: ''), own);

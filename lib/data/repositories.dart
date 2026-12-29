@@ -265,7 +265,7 @@ class CardRepository {
   /// Status "selesai" wajib disertai hasil (aturan yang sama ada di server).
   Future<void> setStatus(String cardId, String status, {String? result, int? rank}) async {
     if (status == 'selesai' && result == null) {
-      throw ArgumentError('Lomba yang selesai wajib punya hasil');
+      throw ArgumentError('Proyek yang selesai wajib punya hasil');
     }
     await updateFields(cardId, {
       'status': status,

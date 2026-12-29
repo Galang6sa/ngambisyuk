@@ -11,21 +11,21 @@ const actionPanelItems = <(String, String, IconData)>[
   ('unggah', 'Unggah', Icons.upload_file_rounded),
   ('catatan', 'Catatan', Icons.sticky_note_2_rounded),
   ('todo_ai', 'To-do AI', Icons.auto_awesome_rounded),
-  ('lomba', 'Lomba', Icons.emoji_events_rounded),
+  ('lomba', 'Proyek', Icons.emoji_events_rounded),
   ('guidebook', 'Guidebook', Icons.menu_book_rounded),
   ('tim', 'Buat tim', Icons.group_add_rounded),
   ('gabung', 'Gabung', Icons.login_rounded),
 ];
 
 const _actionHints = {
-  'tugas': 'Tugas baru di lomba pilihanmu',
-  'unggah': 'Unggah berkas ke lomba',
+  'tugas': 'Tugas baru di proyek pilihanmu',
+  'unggah': 'Unggah berkas ke proyek',
   'catatan': 'Tulis catatan atau keputusan',
   'todo_ai': 'Susun to-do dengan AI',
-  'lomba': 'Lomba baru',
-  'guidebook': 'Lomba baru dari guidebook dengan AI',
+  'lomba': 'Proyek baru',
+  'guidebook': 'Proyek baru dari guidebook dengan AI',
   'tim': 'Buat tim baru',
-  'gabung': 'Gabung tim atau lomba dengan kode',
+  'gabung': 'Gabung tim atau proyek dengan kode',
 };
 
 /// Isi panel tombol + di dalam wadah tab bar (lihat _MorphBar di home_shell.dart).

@@ -51,7 +51,7 @@ class _HomeShellState extends State<HomeShell> {
         builder: (c) => SimpleDialog(
           title: const Text('Mau pakai Ngambisyuk untuk apa?'),
           children: [
-            for (final o in const [('kelas', 'Urusan kelas'), ('pribadi', 'Tugas pribadi'), ('tim', 'Tim dan lomba')])
+            for (final o in const [('kelas', 'Urusan kelas'), ('pribadi', 'Tugas pribadi'), ('tim', 'Tim dan proyek')])
               SimpleDialogOption(onPressed: () => Navigator.pop(c, o.$1), child: Text(o.$2)),
           ],
         ),
@@ -107,7 +107,7 @@ class _HomeShellState extends State<HomeShell> {
     // Antrean unggah: hasilnya diumumkan walau layar asalnya sudah ditutup.
     uploadQueue.onFinished = (job, error) => showGlobalMessage(error == null
         ? (job.taskId == null ? 'Terunggah: ${job.title}' : 'Terunggah: ${job.title}. Persyaratan ditandai selesai.')
-        : 'Gagal mengunggah ${job.title}. Buka Berkas lomba untuk mencoba lagi.');
+        : 'Gagal mengunggah ${job.title}. Buka Berkas proyek untuk mencoba lagi.');
     unawaited(uploadQueue.start());
     // Push disambungkan di _firstPrompts, setelah izin notifikasi ditanyakan.
   }

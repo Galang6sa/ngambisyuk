@@ -193,7 +193,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           child: Text('hihu', style: tt.labelLarge?.copyWith(color: Brand.lime, fontWeight: FontWeight.w800)),
                         ),
                         const SizedBox(width: 8),
-                        Text('Lomba', style: tt.labelLarge),
+                        Text('Proyek', style: tt.labelLarge),
                       ]),
                       const SizedBox(height: 20),
                       const Appear(
@@ -207,7 +207,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       const SizedBox(height: 8),
                       Appear(
                         index: 1,
-                        child: Text('Lomba tim,\njadi rapi.', style: tt.displayLarge?.copyWith(fontSize: 44, height: 1.05)),
+                        child: Text('Proyek tim,\njadi rapi.', style: tt.displayLarge?.copyWith(fontSize: 44, height: 1.05)),
                       ),
                       const SizedBox(height: 10),
                       Appear(

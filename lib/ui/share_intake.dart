@@ -180,7 +180,7 @@ class _ShareToCardScreenState extends State<ShareToCardScreen> {
                     ),
                   ],
                 ]),
-                const SectionTitle('Simpan ke lomba'),
+                const SectionTitle('Simpan ke proyek'),
                 Live<Rows>(
                   stream: shareTargetRepo.watchWritableCards,
                   builder: (context, cards) {
@@ -189,8 +189,8 @@ class _ShareToCardScreenState extends State<ShareToCardScreen> {
                         compact: true,
                         pose: Pose.mikir,
                         who: Cast.heksa,
-                        title: 'Belum ada lomba aktif',
-                        message: 'Tambah lomba dulu dari tombol + di beranda.',
+                        title: 'Belum ada proyek aktif',
+                        message: 'Tambah proyek dulu dari tombol + di beranda.',
                       );
                     }
                     return Column(children: [
@@ -216,7 +216,7 @@ class _ShareToCardScreenState extends State<ShareToCardScreen> {
           Padding(
             padding: const EdgeInsets.fromLTRB(hPage, 8, hPage, 12),
             child: PillButton(
-              label: _cardTitle == null ? 'Pilih lomba dulu' : 'Simpan ke ${_cardTitle!}',
+              label: _cardTitle == null ? 'Pilih proyek dulu' : 'Simpan ke ${_cardTitle!}',
               icon: Icons.check_rounded,
               kind: PillKind.accent,
               large: true,

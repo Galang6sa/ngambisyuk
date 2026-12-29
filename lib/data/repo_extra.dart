@@ -870,7 +870,7 @@ class ReadinessRepository {
         taskId: r['id'] as String,
         title: r['title'] as String? ?? 'Persyaratan',
         cardId: r['card_id'] as String,
-        cardTitle: r['card_title'] as String? ?? 'Lomba',
+        cardTitle: r['card_title'] as String? ?? 'Proyek',
         teamId: r['team_id'] as String,
         assigneeId: r['assignee_id'] as String?,
         assigneeName: r['assignee_name'] as String?,

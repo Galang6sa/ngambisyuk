@@ -101,7 +101,7 @@ Future<bool> moveToTrashFlow(BuildContext context, {required String cardId, requ
   final ok = await confirmDialog(
     context,
     title: 'Hapus "$title"?',
-    message: 'Lomba pindah ke tempat sampah tim dan terhapus permanen setelah 30 hari. '
+    message: 'Proyek pindah ke tempat sampah tim dan terhapus permanen setelah 30 hari. '
         'Selama itu, ketua bisa memulihkannya.',
     confirm: 'Pindah ke tempat sampah',
     pose: Pose.panik,
@@ -144,7 +144,7 @@ class TrashScreen extends StatelessWidget {
                   const SizedBox(height: 6),
                   Text(
                     leader
-                        ? 'Lomba di sini terhapus permanen 30 hari setelah dihapus. Pulihkan jika masih dibutuhkan.'
+                        ? 'Proyek di sini terhapus permanen 30 hari setelah dihapus. Pulihkan jika masih dibutuhkan.'
                         : 'Hanya ketua yang bisa memulihkan atau menghapus permanen.',
                     style: context.tt.bodyLarge?.copyWith(color: hc.ink3),
                   ),
@@ -154,7 +154,7 @@ class TrashScreen extends StatelessWidget {
                       pose: Pose.tidur,
                       who: Cast.koko,
                       title: 'Kosong',
-                      message: 'Tidak ada lomba yang dihapus.',
+                      message: 'Tidak ada proyek yang dihapus.',
                     )
                   else
                     for (final c in cards) _TrashRow(card: c, leader: leader),
@@ -213,7 +213,7 @@ class _TrashRow extends StatelessWidget {
     final id = card['id'] as String;
     final choice = await showOptionsSheet<String>(
       context,
-      title: card['title'] as String? ?? 'Lomba',
+      title: card['title'] as String? ?? 'Proyek',
       options: const [
         SheetOption('restore', 'Pulihkan', Icons.restore_from_trash_rounded, tone: Tone.lime),
         SheetOption('delete', 'Hapus permanen', Icons.delete_forever_rounded,
@@ -222,7 +222,7 @@ class _TrashRow extends StatelessWidget {
     );
     if (choice == null || !context.mounted) return;
     if (choice == 'restore') {
-      await runAction(context, () => cardRepo.restoreFromTrash(id), success: 'Lomba dipulihkan');
+      await runAction(context, () => cardRepo.restoreFromTrash(id), success: 'Proyek dipulihkan');
       return;
     }
     final ok = await confirmDialog(
@@ -234,7 +234,7 @@ class _TrashRow extends StatelessWidget {
       who: Cast.koko,
     );
     if (ok && context.mounted) {
-      await runAction(context, () => cardRepo.deletePermanently(id), success: 'Lomba dihapus permanen');
+      await runAction(context, () => cardRepo.deletePermanently(id), success: 'Proyek dihapus permanen');
     }
   }
 }

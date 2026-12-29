@@ -41,7 +41,7 @@ const _channels = <String, (String, String, String)>{
   'tugas': ('tugas', 'Tugas untukmu', 'Tugas baru yang ditugaskan kepadamu'),
   'review': ('review', 'Review dan masukan', 'Permintaan review dan masukan pembimbing'),
   'sebutan': ('sebutan', 'Sebutan di catatan', 'Saat namamu disebut di catatan tim'),
-  'deadline': ('deadline', 'Pengingat deadline', 'Tugas dan tahap lomba yang mendekati deadline'),
+  'deadline': ('deadline', 'Pengingat deadline', 'Tugas dan tahap proyek yang mendekati deadline'),
   'kesiapan': ('kesiapan', 'Cek kesiapan', 'Persyaratan yang belum ada berkasnya, H-3'),
   'ringkasan': ('ringkasan', 'Ringkasan pagi', 'Satu ringkasan tugas setiap pagi'),
 };
@@ -246,11 +246,11 @@ Future<void> rescheduleReminders() async {
     }
 
     for (final t in tasks) {
-      plan(t['title'] as String? ?? 'Tugas', t['card_title'] as String? ?? 'Lomba', t['due_at'], t['card_id'] as String,
+      plan(t['title'] as String? ?? 'Tugas', t['card_title'] as String? ?? 'Proyek', t['due_at'], t['card_id'] as String,
           'Tugas', taskId: t['id'] as String?, actions: (t['requires_attachment'] as int? ?? 0) == 0);
     }
     for (final s in stages) {
-      plan(s['title'] as String? ?? 'Tahap', s['card_title'] as String? ?? 'Lomba', s['due_at'], s['card_id'] as String,
+      plan(s['title'] as String? ?? 'Tahap', s['card_title'] as String? ?? 'Proyek', s['due_at'], s['card_id'] as String,
           'Tahap');
     }
 
@@ -266,7 +266,7 @@ Future<void> rescheduleReminders() async {
       if (start == null) continue;
       final when = DateTime(start.year, start.month, start.day, hour);
       if (when.isAfter(now.add(const Duration(minutes: 1)))) {
-        items.add(_Item(when, 'Mulai hari ini: ${s['title'] ?? 'Tahap'}', s['card_title'] as String? ?? 'Lomba',
+        items.add(_Item(when, 'Mulai hari ini: ${s['title'] ?? 'Tahap'}', s['card_title'] as String? ?? 'Proyek',
             s['card_id'] as String));
       }
     }

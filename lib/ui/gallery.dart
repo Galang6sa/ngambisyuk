@@ -55,7 +55,7 @@ class GalleryScreen extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     photos.isEmpty
-                        ? 'Foto dokumentasi lomba tampil di sini.'
+                        ? 'Foto dokumentasi proyek tampil di sini.'
                         : '${photos.length} foto · dikecilkan otomatis saat diunggah',
                     style: context.tt.bodyMedium?.copyWith(color: hc.ink3),
                   ),
@@ -67,7 +67,7 @@ class GalleryScreen extends StatelessWidget {
                       title: 'Belum ada foto',
                       message: canUpload && cardId != null
                           ? 'Unggah foto kegiatan, poster, atau momen pengumuman. Masuk ke folder Dokumentasi.'
-                          : 'Foto dari setiap lomba tim akan dikumpulkan di sini.',
+                          : 'Foto dari setiap proyek tim akan dikumpulkan di sini.',
                     ),
                 ]),
               ),

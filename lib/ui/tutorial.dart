@@ -18,7 +18,7 @@ const _cards = <(IconData, String, String, Cast, Pose)>[
   (
     Icons.checklist_rounded,
     'Pilih banyak sekaligus',
-    'Tahan lama lomba, tugas, berkas, atau catatan untuk memilih beberapa, lalu jalankan aksinya sekaligus. '
+    'Tahan lama proyek, tugas, berkas, atau catatan untuk memilih beberapa, lalu jalankan aksinya sekaligus. '
         'Bisa juga lewat tombol centang di kanan atas.',
     Cast.koko,
     Pose.mikir,
@@ -26,7 +26,7 @@ const _cards = <(IconData, String, String, Cast, Pose)>[
   (
     Icons.add_circle_rounded,
     'Tombol +',
-    'Tugas baru, unggah berkas, catatan, to-do dengan AI, lomba baru, dan tim ada di satu panel.',
+    'Tugas baru, unggah berkas, catatan, to-do dengan AI, proyek baru, dan tim ada di satu panel.',
     Cast.heksa,
     Pose.senang,
   ),

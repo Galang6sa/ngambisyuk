@@ -196,14 +196,14 @@ Future<File> buildPortfolioPdf({required String name, required List<Map<String, 
       pw.Text('PORTOFOLIO PRESTASI', style: pw.TextStyle(fontSize: 18, fontWeight: pw.FontWeight.bold)),
       pw.Text(name, style: pw.TextStyle(fontSize: 14, fontWeight: pw.FontWeight.bold, color: accent)),
       pw.SizedBox(height: 4),
-      pw.Text('${rows.length} lomba diikuti · $wins juara · dibuat ${_longDate(DateTime.now())}',
+      pw.Text('${rows.length} proyek diikuti · $wins juara · dibuat ${_longDate(DateTime.now())}',
           style: const pw.TextStyle(fontSize: 10, color: PdfColors.grey700)),
       pw.SizedBox(height: 14),
       if (rows.isEmpty)
-        pw.Text('Belum ada lomba yang selesai.', style: const pw.TextStyle(fontSize: 11))
+        pw.Text('Belum ada proyek yang selesai.', style: const pw.TextStyle(fontSize: 11))
       else
         pw.TableHelper.fromTextArray(
-          headers: ['No', 'Lomba', 'Penyelenggara', 'Tingkat', 'Tahun', 'Peran', 'Capaian'],
+          headers: ['No', 'Proyek', 'Penyelenggara', 'Tingkat', 'Tahun', 'Peran', 'Capaian'],
           data: [
             for (var i = 0; i < rows.length; i++)
               [
@@ -246,9 +246,9 @@ class _Builder {
   List<Map<String, dynamic>> get advisors => _list('advisors');
   List<Map<String, dynamic>> get stages => _list('stages');
 
-  String get lomba => (card['title'] as String? ?? 'Lomba').trim();
+  String get lomba => (card['title'] as String? ?? 'Proyek').trim();
   String get tim => (card['team_name'] as String? ?? 'Tim').trim();
-  String get jenis => cardKindLabels[card['kind']] ?? 'Lomba';
+  String get jenis => cardKindLabels[card['kind']] ?? 'Proyek';
   String? get tingkat => tingkatLabels[meta.tingkat];
   String? get penyelenggara => (card['organizer'] as String?)?.trim();
   String _nim(Map<String, dynamic> person) => meta.nim[person['id']]?.trim() ?? '';

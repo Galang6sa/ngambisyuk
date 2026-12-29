@@ -96,7 +96,7 @@ class _CalendarSheetState extends State<_CalendarSheet> {
           calendarEventFor(
             key: _key(r),
             title: r['type'] == 'tahap' ? '${r['title']} · ${r['card_title']}' : 'Tugas: ${r['title']}',
-            lomba: r['card_title'] as String? ?? 'Lomba',
+            lomba: r['card_title'] as String? ?? 'Proyek',
             start: parseTime(r['starts_at']),
             due: parseTime(r['due_at'])!,
             reminderMinutes: _reminder,
