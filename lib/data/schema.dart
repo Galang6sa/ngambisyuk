@@ -32,6 +32,14 @@ final schema = Schema([
     Column.text('display_name'),
     Column.integer('group_no'),
   ]),
+  Table('class_schedules', [
+    Column.text('class_id'),
+    Column.text('subject'),
+    Column.integer('day'),
+    Column.text('start_time'),
+    Column.text('room'),
+  ]),
+  Table('personal_todos', [Column.text('user_id'), Column.text('title'), Column.text('due'), Column.integer('done')]),
   Table('class_tasks', [Column.text('class_id'), Column.text('title'), Column.text('due'), Column.text('created_at')]),
   Table('team_members', [
     Column.text('team_id'),

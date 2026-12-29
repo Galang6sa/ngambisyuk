@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:path_provider/path_provider.dart';
 
 import '../data/backend.dart';
+import '../services/reminders.dart';
 
 /// Data lokal per akun: tujuan pemakaian dan to-do pribadi (tidak disinkron).
 class Pribadi {
@@ -45,35 +46,77 @@ class _KelasScreenState extends State<KelasScreen> {
   Map<String, dynamic> _local = {};
   StreamSubscription<dynamic>? _watch;
 
-  List<dynamic> get _todos => _local.putIfAbsent('todos', () => <dynamic>[]) as List<dynamic>;
+  List<Map<String, dynamic>> _todos = [];
+  StreamSubscription<dynamic>? _todoWatch;
+
+  static const _days = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
+
+  /// To-do versi lama (tersimpan di berkas HP) dipindahkan ke database sekali saja.
+  Future<void> _moveOldTodos() async {
+    final data = await Pribadi.load();
+    final old = data.remove('todos') as List<dynamic>?;
+    if (old != null) {
+      for (final t in old) {
+        await db.execute('INSERT INTO personal_todos (id, user_id, title, due, done) VALUES (uuid(), ?, ?, ?, ?)',
+            [_me, t['text'], t['due'], t['done'] == true ? 1 : 0]);
+      }
+      await Pribadi.save(data);
+    }
+    if (mounted) setState(() => _local = data);
+  }
+
+  Future<void> _addSchedule(String id) async {
+    final subject = await _ask(context, 'Mata kuliah');
+    if (subject == null || !mounted) return;
+    final day = await showDialog<int>(
+      context: context,
+      builder: (c) => SimpleDialog(title: const Text('Hari'), children: [
+        for (var i = 0; i < 7; i++) SimpleDialogOption(onPressed: () => Navigator.pop(c, i + 1), child: Text(_days[i])),
+      ]),
+    );
+    if (day == null || !mounted) return;
+    final time = await showTimePicker(context: context, initialTime: const TimeOfDay(hour: 8, minute: 0));
+    if (time == null || !mounted) return;
+    final room = await _ask(context, 'Ruang (isi - kalau belum ada)');
+    final start = '${time.hour.toString().padLeft(2, '0')}:${time.minute.toString().padLeft(2, '0')}';
+    await _run(() async => supabase
+        .from('class_schedules')
+        .insert({'class_id': id, 'subject': subject, 'day': day, 'start_time': start, 'room': room}));
+  }
 
   @override
   void initState() {
     super.initState();
-    Pribadi.load().then((data) {
-      if (mounted) setState(() => _local = data);
+    _moveOldTodos();
+    _todoWatch = db.watch('SELECT * FROM personal_todos ORDER BY done, due IS NULL, due').listen((rows) {
+      if (mounted) setState(() => _todos = rows);
+      unawaited(rescheduleReminders());
     });
     // Dibaca dari database di HP, jadi tetap tampil tanpa internet.
     _watch = db
-        .watch('SELECT * FROM classes ORDER BY created_at', triggerOnTables: {'classes', 'class_members', 'class_tasks'})
+        .watch('SELECT * FROM classes ORDER BY created_at', triggerOnTables: {'classes', 'class_members', 'class_tasks', 'class_schedules'})
         .asyncMap((classes) async => [
               for (final k in classes)
                 <String, dynamic>{
                   ...k,
                   'class_members':
                       await db.getAll('SELECT * FROM class_members WHERE class_id = ?', [k['id']]),
+                  'class_schedules': await db
+                      .getAll('SELECT * FROM class_schedules WHERE class_id = ? ORDER BY day, start_time', [k['id']]),
                   'class_tasks': await db
                       .getAll('SELECT * FROM class_tasks WHERE class_id = ? ORDER BY due IS NULL, due', [k['id']]),
                 },
             ])
         .listen((rows) {
       if (mounted) setState(() => _classes = rows);
+      unawaited(rescheduleReminders());
     });
   }
 
   @override
   void dispose() {
     _watch?.cancel();
+    _todoWatch?.cancel();
     super.dispose();
   }
 
@@ -159,6 +202,19 @@ class _KelasScreenState extends State<KelasScreen> {
                       ],
                     ),
             ),
+          for (final j in k['class_schedules'] as List<dynamic>)
+            ListTile(
+              leading: const Icon(Icons.schedule),
+              title: Text(j['subject'] as String),
+              subtitle: Text('${_days[(j['day'] as int) - 1]} ${j['start_time']} · ${j['room'] ?? '-'}'),
+              tileColor: j['day'] == DateTime.now().weekday ? Theme.of(context).colorScheme.secondaryContainer : null,
+              trailing: k['owner'] != _me
+                  ? null
+                  : IconButton(
+                      icon: const Icon(Icons.close),
+                      onPressed: () => _run(() => supabase.from('class_schedules').delete().eq('id', j['id'] as String)),
+                    ),
+            ),
           for (final t in k['class_tasks'] as List<dynamic>)
             ListTile(
               leading: const Icon(Icons.assignment_outlined),
@@ -173,6 +229,15 @@ class _KelasScreenState extends State<KelasScreen> {
             ),
           if (k['owner'] == _me)
             Wrap(children: [
+              TextButton(onPressed: () => _addSchedule(k['id'] as String), child: const Text('Tambah jadwal')),
+              TextButton(
+                onPressed: () async {
+                  if (await _sure('Buat tim dari kelompok ini?')) {
+                    await _run(() => supabase.rpc('class_teams', params: {'p_class': k['id']}));
+                  }
+                },
+                child: const Text('Jadikan tim'),
+              ),
               TextButton(onPressed: () => _addTask(k['id'] as String), child: const Text('Tambah tugas')),
               TextButton(onPressed: () => _shuffle(k['id'] as String), child: const Text('Acak kelompok')),
               TextButton(
@@ -194,11 +259,6 @@ class _KelasScreenState extends State<KelasScreen> {
         ],
       ),
     );
-  }
-
-  Future<void> _saveTodos() async {
-    setState(() {});
-    await Pribadi.save(_local);
   }
 
   @override
@@ -229,22 +289,16 @@ class _KelasScreenState extends State<KelasScreen> {
               child: const Text('Ubah tujuan pemakaian'),
             ),
             const SizedBox(height: 24),
-            Text('Pribadi (hanya di HP ini)', style: Theme.of(context).textTheme.titleLarge),
+            Text('Pribadi', style: Theme.of(context).textTheme.titleLarge),
             for (final t in _todos)
               CheckboxListTile(
-                title: Text(t['text'] as String),
+                title: Text(t['title'] as String),
                 subtitle: t['due'] == null ? null : Text('Tenggat ${t['due']}'),
-                value: t['done'] as bool,
-                onChanged: (v) {
-                  t['done'] = v;
-                  _saveTodos();
-                },
+                value: t['done'] == 1,
+                onChanged: (v) => db.execute('UPDATE personal_todos SET done = ? WHERE id = ?', [v! ? 1 : 0, t['id']]),
                 secondary: IconButton(
                   icon: const Icon(Icons.close),
-                  onPressed: () {
-                    _todos.remove(t);
-                    _saveTodos();
-                  },
+                  onPressed: () => db.execute('DELETE FROM personal_todos WHERE id = ?', [t['id']]),
                 ),
               ),
             TextButton(
@@ -252,8 +306,8 @@ class _KelasScreenState extends State<KelasScreen> {
                 final text = await _ask(context, 'To-do baru');
                 if (text == null || !mounted) return;
                 final due = await _date();
-                _todos.add({'text': text, 'done': false, 'due': due?.toIso8601String().substring(0, 10)});
-                await _saveTodos();
+                await db.execute('INSERT INTO personal_todos (id, user_id, title, due, done) VALUES (uuid(), ?, ?, ?, 0)',
+                    [_me, text, due?.toIso8601String().substring(0, 10)]);
               },
               child: const Text('Tambah to-do'),
             ),

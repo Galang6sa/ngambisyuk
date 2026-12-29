@@ -301,6 +301,33 @@ Future<void> rescheduleReminders() async {
         if (text != null) morning.add(_Item(when, text.$1, text.$2, null, kind: 'ringkasan'));
       }
     }
+    // Tugas kelas dan to-do pribadi (tanggal saja): H-1 dan hari-H.
+    final dated = await db.getAll('''
+      SELECT title, due FROM class_tasks WHERE due IS NOT NULL
+      UNION ALL SELECT title, due FROM personal_todos WHERE due IS NOT NULL AND done = 0 AND user_id = ?
+    ''', [currentUserId]);
+    for (final t in dated) {
+      final due = DateTime.tryParse(t['due'] as String);
+      if (due == null) continue;
+      for (final before in [1, 0]) {
+        final when = DateTime(due.year, due.month, due.day - before, hour);
+        if (when.isAfter(now)) {
+          items.add(_Item(when, '${before == 1 ? 'Besok' : 'Hari ini'}: ${t['title']}', 'Tenggat ${t['due']}', null));
+        }
+      }
+    }
+    // Kuliah 7 hari ke depan, diingatkan 30 menit sebelumnya.
+    final lessons = await db.getAll('SELECT subject, day, start_time, room FROM class_schedules');
+    for (var i = 0; i < 7; i++) {
+      final date = DateTime(now.year, now.month, now.day + i);
+      for (final l in lessons.where((l) => l['day'] == date.weekday)) {
+        final hm = (l['start_time'] as String).split(':');
+        final when = DateTime(date.year, date.month, date.day, int.parse(hm[0]), int.parse(hm[1]) - 30);
+        if (when.isAfter(now)) {
+          items.add(_Item(when, 'Kuliah ${l['subject']}', '${l['start_time']} · ${l['room'] ?? '-'}', null));
+        }
+      }
+    }
     items.sort((a, b) => a.when.compareTo(b.when));
 
     var id = 1;

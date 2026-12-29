@@ -52,3 +52,20 @@ insert into public.classes (id, name, code, owner)
 insert into public.class_members (class_id, user_id, display_name)
   select '00000000-0000-0000-0000-0000000000c1', id, 'uji' from public.profiles order by id limit 2;
 insert into public.class_tasks (class_id, title) values ('00000000-0000-0000-0000-0000000000c1', 'Uji sinkron');
+insert into public.class_schedules (class_id, subject, day, start_time)
+  values ('00000000-0000-0000-0000-0000000000c1', 'Basis Data', 1, '08:00');
+insert into public.personal_todos (user_id, title) select id, 'pribadi' from public.profiles order by id limit 1;
+begin;
+update public.class_members set group_no = 1 where class_id = '00000000-0000-0000-0000-0000000000c1';
+select set_config('request.jwt.claim.sub', owner::text, true) from public.classes where code = 'SINKRON1';
+set local role authenticated;
+select public.class_teams('00000000-0000-0000-0000-0000000000c1');
+do $$ begin
+  assert (select count(*) from public.teams where name = 'TI B - Kelompok 1') = 1, 'tim kelompok terbentuk';
+  begin
+    perform public.class_teams('00000000-0000-0000-0000-0000000000c1');
+    raise exception 'dobel';
+  exception when raise_exception then assert sqlerrm like '%sudah dibuat%', sqlerrm;
+  end;
+end $$;
+rollback;
