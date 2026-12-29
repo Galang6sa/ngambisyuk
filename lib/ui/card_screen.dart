@@ -512,7 +512,7 @@ Future<void> inviteToCard(BuildContext context, {required String teamId, require
           ),
           const SizedBox(height: 16),
           step(1, 'Kirim undangan ini ke $who lewat WA.'),
-          step(2, 'Dia memasang Hihu Lomba dan masuk dengan Gmail-nya.'),
+          step(2, 'Dia memasang Ngambisyuk dan masuk dengan Gmail-nya.'),
           step(3, 'Dia membuka link-nya, atau menempel token di tombol + > Gabung. Berlaku 7 hari, untuk satu orang.'),
         ],
         actions: [

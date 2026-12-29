@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
-"""Menyesuaikan folder android/ hasil `flutter create` untuk Hihu Lomba.
+"""Menyesuaikan folder android/ hasil `flutter create` untuk Ngambisyuk.
 
 Dijalankan oleh GitHub Actions setiap build (aman dijalankan berulang kali):
   * izin INTERNET untuk build release (template Flutter hanya memberi di debug)
   * menerima teks yang dibagikan dari WhatsApp/app lain (intent SEND text/*)
   * launchMode singleTask agar share masuk ke app yang sudah terbuka
-  * nama app "Hihu Lomba"
+  * nama app "Ngambisyuk"
   * <queries> untuk membuka link https (url_launcher di Android 11+)
   * minSdk minimal 24 (dibutuhkan beberapa plugin)
   * ikon app Hihu (adaptif + monokrom) dari assets/launcher, dan warna layar pembuka
   * compileSdk minimal 37 (dibutuhkan receive_sharing_intent)
   * pengingat deadline: izin notifikasi, jadwal bertahan setelah HP restart
     (receiver flutter_local_notifications), dan core library desugaring
-  * link undangan hihulomba://gabung membuka app (app_links)
+  * link undangan ngambisyuk://gabung membuka app (app_links)
   * izin pasang alarm lewat app jam bawaan (SET_ALARM)
   * membuang izin baca galeri/media yang ikut terbawa open_filex (tidak dipakai)
   * mematikan lint rilis (lintVital): lint AGP crash saat menganalisis plugin
@@ -35,12 +35,12 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MANIFEST = ROOT / "android/app/src/main/AndroidManifest.xml"
-APP_LABEL = "Hihu Lomba"
+APP_LABEL = "Ngambisyuk"
 MIN_SDK = 24
 # Plugin receive_sharing_intent mewajibkan compile SDK 37 (template Flutter masih 36).
 COMPILE_SDK = 37
 
-SHARE_FILTER = """            <!-- Bagikan teks dari WhatsApp/app lain ke Hihu Lomba -->
+SHARE_FILTER = """            <!-- Bagikan teks dari WhatsApp/app lain ke Ngambisyuk -->
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -66,12 +66,12 @@ REMOVED_PERMISSIONS = (
     "android.permission.READ_EXTERNAL_STORAGE",
 )
 
-LINK_FILTER = """            <!-- Link undangan: hihulomba://gabung?k=KODE -->
+LINK_FILTER = """            <!-- Link undangan: ngambisyuk://gabung?k=KODE -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="hihulomba" android:host="gabung" />
+                <data android:scheme="ngambisyuk" android:host="gabung" />
             </intent-filter>
             <!-- Link ditangani app_links, bukan navigator bawaan Flutter -->
             <meta-data android:name="flutter_deeplinking_enabled" android:value="false" />
@@ -212,7 +212,7 @@ def patch_manifest() -> None:
     if "android.intent.action.SEND" not in text:
         text = insert_in_activity(text, new_tag, SHARE_FILTER)
 
-    if 'android:scheme="hihulomba"' not in text:
+    if 'android:scheme="ngambisyuk"' not in text:
         text = insert_in_activity(text, new_tag, LINK_FILTER)
 
     if ".IkonSemi" not in text:
@@ -418,7 +418,20 @@ def install_launcher_assets() -> None:
     print(f"patch_android: {count} file ikon disalin, layar pembuka OK")
 
 
+def set_application_id() -> None:
+    """ID sendiri supaya bisa dipasang berdampingan dengan Hihu Lomba."""
+    app = ROOT / "android/app"
+    f = app / "build.gradle.kts"
+    if not f.exists():
+        f = app / "build.gradle"
+    s, n = re.subn(r'(applicationId\s*=?\s*)"[^"]+"', r'\1"com.bolisa.ngambisyuk"', f.read_text(encoding="utf-8"))
+    if n != 1:
+        fail("applicationId tidak ditemukan di " + f.name)
+    f.write_text(s, encoding="utf-8")
+
+
 if __name__ == "__main__":
+    set_application_id()
     patch_manifest()
     patch_min_sdk()
     patch_lint()

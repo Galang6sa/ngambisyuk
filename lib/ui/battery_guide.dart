@@ -9,44 +9,44 @@ import 'theme.dart';
 class BatteryGuideScreen extends StatelessWidget {
   const BatteryGuideScreen({super.key});
 
-  static const _package = 'com.hihu.hihu_lomba';
+  static const _package = 'com.bolisa.ngambisyuk';
 
   static const _brands = [
     (
       'Xiaomi / Redmi / POCO',
       [
-        'Setelan > Aplikasi > Kelola aplikasi > Hihu Lomba.',
+        'Setelan > Aplikasi > Kelola aplikasi > Ngambisyuk.',
         'Penghemat baterai: pilih "Tidak ada batasan".',
         'Aktifkan "Mulai otomatis" (Autostart).',
-        'Di layar aplikasi terbaru, tahan kartu Hihu Lomba lalu ketuk ikon gembok.',
+        'Di layar aplikasi terbaru, tahan kartu Ngambisyuk lalu ketuk ikon gembok.',
       ]
     ),
     (
       'OPPO / realme',
       [
-        'Setelan > Baterai > Lainnya > Optimalkan penggunaan baterai > Hihu Lomba: jangan optimalkan.',
-        'Setelan > Aplikasi > Hihu Lomba > Penggunaan baterai: izinkan aktivitas latar belakang dan mulai otomatis.',
+        'Setelan > Baterai > Lainnya > Optimalkan penggunaan baterai > Ngambisyuk: jangan optimalkan.',
+        'Setelan > Aplikasi > Ngambisyuk > Penggunaan baterai: izinkan aktivitas latar belakang dan mulai otomatis.',
         'Kunci app di layar aplikasi terbaru.',
       ]
     ),
     (
       'vivo / iQOO',
       [
-        'Setelan > Baterai > Konsumsi daya latar belakang tinggi: izinkan Hihu Lomba.',
-        'i Manager > Manajer aplikasi > Mulai otomatis: aktifkan Hihu Lomba.',
+        'Setelan > Baterai > Konsumsi daya latar belakang tinggi: izinkan Ngambisyuk.',
+        'i Manager > Manajer aplikasi > Mulai otomatis: aktifkan Ngambisyuk.',
       ]
     ),
     (
       'Samsung',
       [
-        'Setelan > Baterai > Batas penggunaan latar belakang: pastikan Hihu Lomba tidak ada di "Aplikasi tidur".',
-        'Setelan > Aplikasi > Hihu Lomba > Baterai: pilih "Tidak dibatasi".',
+        'Setelan > Baterai > Batas penggunaan latar belakang: pastikan Ngambisyuk tidak ada di "Aplikasi tidur".',
+        'Setelan > Aplikasi > Ngambisyuk > Baterai: pilih "Tidak dibatasi".',
       ]
     ),
     (
       'HP lain (Android bawaan)',
       [
-        'Setelan > Aplikasi > Hihu Lomba > Baterai: pilih "Tidak dibatasi" atau "Tanpa pengoptimalan".',
+        'Setelan > Aplikasi > Ngambisyuk > Baterai: pilih "Tidak dibatasi" atau "Tanpa pengoptimalan".',
       ]
     ),
   ];
@@ -79,7 +79,7 @@ class BatteryGuideScreen extends StatelessWidget {
             const SizedBox(height: 6),
             Text(
               'Beberapa merek HP "menidurkan" app supaya baterai awet, sehingga pengingat datang terlambat. '
-              'Izinkan Hihu Lomba berjalan di latar belakang.',
+              'Izinkan Ngambisyuk berjalan di latar belakang.',
               style: context.tt.bodyLarge?.copyWith(color: hc.ink3),
             ),
             const SizedBox(height: 16),

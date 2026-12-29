@@ -24,7 +24,7 @@ class HihuApp extends StatelessWidget {
     return StreamBuilder<String?>(
       stream: accountRepo.watchSetting(settingTheme),
       builder: (context, snapshot) => MaterialApp(
-        title: 'Hihu Lomba',
+        title: 'Ngambisyuk',
         scaffoldMessengerKey: appMessenger,
         debugShowCheckedModeBanner: false,
         theme: buildTheme(Brightness.light),

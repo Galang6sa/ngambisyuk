@@ -142,7 +142,7 @@ Future<File> buildLombaPdf({
   final doc = pw.Document(
     title: kind == PdfKind.laporan ? 'Laporan ${b.lomba}' : 'Proposal bantuan dana ${b.lomba}',
     author: 'Tim ${b.tim}',
-    creator: 'Hihu Lomba',
+    creator: 'Ngambisyuk',
   );
   const format = PdfPageFormat.a4;
   final margin = style.margin;
@@ -185,7 +185,7 @@ Future<File> buildLombaPdf({
 Future<File> buildPortfolioPdf({required String name, required List<Map<String, dynamic>> rows}) async {
   final theme = await _theme(PdfLayout.modern);
   const accent = PdfColor.fromInt(0xFF3760F9);
-  final doc = pw.Document(title: 'Portofolio prestasi $name', author: name, creator: 'Hihu Lomba');
+  final doc = pw.Document(title: 'Portofolio prestasi $name', author: name, creator: 'Ngambisyuk');
   String year(Map<String, dynamic> r) => '${(parseTime(r['last_due']) ?? parseTime(r['updated_at']))?.year ?? ''}';
   final wins = rows.where((r) => r['result'] == 'juara').length;
   doc.addPage(pw.MultiPage(
@@ -224,7 +224,7 @@ Future<File> buildPortfolioPdf({required String name, required List<Map<String, 
           columnWidths: const {0: pw.FixedColumnWidth(22), 3: pw.FixedColumnWidth(58), 4: pw.FixedColumnWidth(34)},
         ),
       pw.SizedBox(height: 12),
-      pw.Text('Data dari aplikasi Hihu Lomba. Bukti (sertifikat, SK, foto) dilampirkan terpisah.',
+      pw.Text('Data dari aplikasi Ngambisyuk. Bukti (sertifikat, SK, foto) dilampirkan terpisah.',
           style: const pw.TextStyle(fontSize: 9, color: PdfColors.grey700)),
     ],
   ));

@@ -36,7 +36,7 @@ fi
 keytool -genkeypair -v -keystore "$OUT" -storetype PKCS12 \
   -alias "$ALIAS" -keyalg RSA -keysize 2048 -validity 10000 \
   -storepass "$PASS" -keypass "$PASS" \
-  -dname "CN=Hihu Lomba, O=Hihu, C=ID" >/dev/null
+  -dname "CN=Ngambisyuk, O=Hihu, C=ID" >/dev/null
 
 echo
 echo "Keystore dibuat: $OUT"

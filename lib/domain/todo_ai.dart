@@ -57,7 +57,7 @@ String buildTodoPrompt({
       ? '-'
       : '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
   final b = StringBuffer()
-    ..writeln('Kamu membantu tim mahasiswa menyusun to-do lomba untuk aplikasi Hihu Lomba.')
+    ..writeln('Kamu membantu tim mahasiswa menyusun to-do lomba untuk aplikasi Ngambisyuk.')
     ..writeln(_focusText[focus])
     ..writeln()
     ..writeln('Jawab HANYA dengan satu blok JSON (tanpa penjelasan lain) dengan bentuk persis seperti ini:')

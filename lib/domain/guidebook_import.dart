@@ -4,7 +4,7 @@ import 'dart:convert';
 /// ini ke ChatGPT/Gemini bersama guidebook, lalu menempel hasil JSON-nya.
 /// App membaca hasil itu dan menampilkan pratinjau sebelum disimpan.
 
-const guidebookPrompt = '''Kamu membantu tim mahasiswa membedah guidebook lomba untuk aplikasi Hihu Lomba.
+const guidebookPrompt = '''Kamu membantu tim mahasiswa membedah guidebook lomba untuk aplikasi Ngambisyuk.
 Baca guidebook yang kulampirkan atau kutempel di bawah, lalu jawab HANYA dengan satu blok JSON
 (tanpa penjelasan lain) dengan bentuk persis seperti ini:
 

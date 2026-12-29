@@ -86,7 +86,7 @@ class _CalendarSheetState extends State<_CalendarSheet> {
       final allowed = await requestCalendarPermission();
       if (!mounted) return;
       if (!allowed) {
-        showMessage(context, 'Izin kalender ditolak. Bisa diizinkan lagi di Pengaturan HP > Aplikasi > Hihu Lomba.');
+        showMessage(context, 'Izin kalender ditolak. Bisa diizinkan lagi di Pengaturan HP > Aplikasi > Ngambisyuk.');
         return;
       }
       final calendar = await _pickCalendar();

@@ -66,7 +66,7 @@ Future<void> updateHomeWidget() async {
     final data = {
       'judul': total == 0 ? 'Tugasku' : 'Tugasku · $total',
       'terlambat': late,
-      'kosong': userId == null ? 'Masuk ke Hihu Lomba dulu' : 'Tidak ada tugas untukmu.',
+      'kosong': userId == null ? 'Masuk ke Ngambisyuk dulu' : 'Tidak ada tugas untukmu.',
       if (stage != null)
         'tahap': {
           'judul': stage['title'] ?? '',

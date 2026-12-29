@@ -1,4 +1,4 @@
-# Desain Hihu Lomba
+# Desain Ngambisyuk
 
 Pola desain mengikuti acuan [reven-eth](https://github.com/Galang6sa/reven-eth) (app Sinau). Polanya: datar tanpa bayangan, judul besar yang rapat, kartu "jangkar" gelap untuk ringkasan, nav mengambang berbentuk pil, dan maskot berpose di momen penting. Warna, ikon app, dan maskotnya berbeda dari acuan dan diambil dari referensi yang dilampirkan.
 

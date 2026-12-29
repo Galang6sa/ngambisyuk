@@ -3,7 +3,7 @@
 
 part of 'mascot.dart';
 
-/// Trio maskot Hihu Lomba.
+/// Trio maskot Ngambisyuk.
 enum Cast {
   /// Semanggi biru, wajah tim: empat lingkaran menyatu. Ramah, mata beda ukuran, suka melirik.
   semi,

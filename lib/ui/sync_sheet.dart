@@ -122,7 +122,7 @@ String _diagnosis(SyncStatus? status, int pending) {
   final state = syncStateOf(status);
   final last = status?.lastSyncedAt;
   return [
-    'Hihu Lomba build $appBuild',
+    'Ngambisyuk build $appBuild',
     'Status: ${syncLabel(state)}${status?.connecting == true ? ' (menyambung)' : ''}',
     'Error sinkron: ${status?.anyError ?? '-'}',
     'Terakhir sinkron: ${last == null ? 'belum pernah' : formatDate(last, withTime: true)}',

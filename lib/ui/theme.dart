@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Warna brand Hihu Lomba (palet referensi): biru, tinta, lime, lavender.
+/// Warna brand Ngambisyuk (palet referensi): biru, tinta, lime, lavender.
 abstract final class Brand {
   static const blue = Color(0xFF3760F9);
   static const ink = Color(0xFF17161B);

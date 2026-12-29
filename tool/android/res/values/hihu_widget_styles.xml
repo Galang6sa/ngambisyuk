@@ -24,5 +24,5 @@
         <item name="android:textColor">#D2FC59</item>
         <item name="android:textSize">11sp</item>
     </style>
-    <string name="hihu_widget_label">Tugasku (Hihu Lomba)</string>
+    <string name="hihu_widget_label">Tugasku (Ngambisyuk)</string>
 </resources>

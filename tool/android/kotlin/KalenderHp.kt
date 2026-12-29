@@ -68,7 +68,7 @@ object KalenderHp {
             val allDay = e["seharian"] == true
             val values = ContentValues().apply {
                 put(CalendarContract.Events.CALENDAR_ID, calendarId)
-                put(CalendarContract.Events.TITLE, e["judul"] as? String ?: "Hihu Lomba")
+                put(CalendarContract.Events.TITLE, e["judul"] as? String ?: "Ngambisyuk")
                 put(CalendarContract.Events.DESCRIPTION, e["deskripsi"] as? String ?: "")
                 put(CalendarContract.Events.DTSTART, start)
                 put(CalendarContract.Events.DTEND, end)

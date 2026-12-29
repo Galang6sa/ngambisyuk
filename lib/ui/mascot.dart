@@ -372,7 +372,7 @@ class _MascotState extends State<Mascot> with TickerProviderStateMixin {
     final variant = dark ? 'gelap' : 'terang';
     return Semantics(
       image: true,
-      label: widget.semanticLabel ?? '${widget.who.label}, maskot Hihu Lomba',
+      label: widget.semanticLabel ?? '${widget.who.label}, maskot Ngambisyuk',
       child: GestureDetector(
         // Tanpa onTap, maskot tidak ikut berebut ketukan dengan tombol di luarnya.
         onTap: widget.interactive && _alive ? _onTap : null,
@@ -435,7 +435,7 @@ class MascotGroup extends StatelessWidget {
     final order = [for (var i = 0; i < n; i++) if (i != front) i, front];
     return Semantics(
       image: true,
-      label: semanticLabel ?? '${members.map((m) => m.$1.label).join(', ')}, maskot Hihu Lomba',
+      label: semanticLabel ?? '${members.map((m) => m.$1.label).join(', ')}, maskot Ngambisyuk',
       child: ExcludeSemantics(
         child: SizedBox(
           width: width,

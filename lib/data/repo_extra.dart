@@ -904,7 +904,7 @@ String readinessMessage(String lomba, List<ReadinessItem> items) {
     final when = i.deadline == null ? '' : ' (deadline ${formatDate(i.deadline)})';
     lines.add('- ${i.title}$when · ${i.assigneeName ?? 'belum ada PJ'}');
   }
-  lines.add('Lampirkan berkasnya di app Hihu Lomba ya.');
+  lines.add('Lampirkan berkasnya di app Ngambisyuk ya.');
   return lines.join('\n');
 }
 

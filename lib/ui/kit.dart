@@ -9,7 +9,7 @@ import 'package:flutter/services.dart';
 import 'mascot.dart';
 import 'theme.dart';
 
-/// Komponen dasar Hihu Lomba. Desain datar ala acuan: tanpa bayangan,
+/// Komponen dasar Ngambisyuk. Desain datar ala acuan: tanpa bayangan,
 /// sudut membulat besar, umpan balik tekan berupa skala (bukan riak).
 
 const double hGap = 12;

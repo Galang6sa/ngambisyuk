@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Undangan Hihu Lomba</title>
+<title>Undangan Ngambisyuk</title>
 <style>
   :root { --ink:#17161B; --lime:#D2FC59; --blue:#3760F9; --paper:#F4F3F7; --card:#FFFFFF; --muted:#6B6A73; }
   @media (prefers-color-scheme: dark) { :root { --paper:#121116; --card:#1E1D23; --muted:#A3A2AB; } body { color:#F4F3F7; } }
@@ -33,20 +33,20 @@
 <main>
   <div class="brand"><b>hihu</b> Lomba</div>
   <h1 id="title">Kamu diundang!</h1>
-  <p id="lead">Buka undangan ini di HP Android yang sudah terpasang Hihu Lomba.</p>
+  <p id="lead">Buka undangan ini di HP Android yang sudah terpasang Ngambisyuk.</p>
 
   <div class="code" id="codeBox">
     <small id="codeLabel">Kode undangan</small>
     <span id="code">-</span>
   </div>
 
-  <a class="btn primary" id="open" href="#">Buka di Hihu Lomba</a>
+  <a class="btn primary" id="open" href="#">Buka di Ngambisyuk</a>
   <button class="btn soft" id="copy" type="button">Salin kode</button>
   <a class="btn soft" id="install" href="#">Belum punya app? Unduh di sini</a>
 
   <ol>
     <li>Masuk ke app dengan Gmail pribadimu.</li>
-    <li>Tekan <strong>Buka di Hihu Lomba</strong>, lalu konfirmasi bergabung.</li>
+    <li>Tekan <strong>Buka di Ngambisyuk</strong>, lalu konfirmasi bergabung.</li>
     <li>Tidak terbuka? Di app tekan tombol <strong>+</strong> &gt; <strong>Gabung</strong>, lalu tempel kodenya.</li>
   </ol>
 </main>
@@ -80,16 +80,16 @@
       document.getElementById('codeLabel').textContent = 'Kode tim';
     }
 
-    var appLink = 'hihulomba://gabung?k=' + encodeURIComponent(code);
+    var appLink = 'ngambisyuk://gabung?k=' + encodeURIComponent(code);
     var isAndroid = /Android/i.test(navigator.userAgent);
     var open = document.getElementById('open');
     open.href = isAndroid
       ? 'intent://gabung?k=' + encodeURIComponent(code) +
-        '#Intent;scheme=hihulomba;package=com.hihu.hihu_lomba;S.browser_fallback_url=' +
+        '#Intent;scheme=ngambisyuk;package=com.bolisa.ngambisyuk;S.browser_fallback_url=' +
         encodeURIComponent(releases) + ';end'
       : appLink;
     if (!isAndroid) {
-      document.getElementById('lead').textContent = 'Hihu Lomba saat ini hanya untuk Android. Buka link ini di HP Android-mu.';
+      document.getElementById('lead').textContent = 'Ngambisyuk saat ini hanya untuk Android. Buka link ini di HP Android-mu.';
     }
 
     document.getElementById('copy').addEventListener('click', function () {

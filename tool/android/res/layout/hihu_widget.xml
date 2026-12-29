@@ -80,7 +80,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
-        android:text="Buka Hihu Lomba untuk memuat tugas"
+        android:text="Buka Ngambisyuk untuk memuat tugas"
         android:textColor="#B8B7C2"
         android:textSize="13sp" />
 

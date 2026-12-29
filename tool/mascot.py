@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sumber tunggal trio maskot dan ikon app Hihu Lomba.
+"""Sumber tunggal trio maskot dan ikon app Ngambisyuk.
 
 Trio: Semi (semanggi biru, wajah tim), Heksa (segi enam lime, si kalem pencatat),
 dan Koko (kartu lomba coral, si heboh). Ketiganya dipakai di app; siapa tampil di
@@ -828,7 +828,7 @@ def write_dart():
         "",
         "part of 'mascot.dart';",
         "",
-        "/// Trio maskot Hihu Lomba.",
+        "/// Trio maskot Ngambisyuk.",
         "enum Cast {",
     ]
     for sp in SPECIES.values():
@@ -914,7 +914,7 @@ def render_previews():
     ctx = cairo.Context(surf)
     ctx.set_source_rgb(*hex_rgb(PAPER))
     ctx.paint()
-    _text(ctx, left, 46, "Trio maskot Hihu Lomba", 28, bold=True)
+    _text(ctx, left, 46, "Trio maskot Ngambisyuk", 28, bold=True)
     _text(ctx, left, 72, "Semua pose, latar terang dan gelap", 15, color="#4A4954")
     for r, sp in enumerate(SPECIES.values()):
         y0 = 94 + r * rh

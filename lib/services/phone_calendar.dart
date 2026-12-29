@@ -76,7 +76,7 @@ CalendarEvent calendarEventFor({
 }) {
   final multiDay = start != null &&
       DateTime(start.year, start.month, start.day).isBefore(DateTime(due.year, due.month, due.day));
-  final description = '$lomba · dari Hihu Lomba';
+  final description = '$lomba · dari Ngambisyuk';
   if (multiDay) {
     return CalendarEvent(key: key, title: title, description: description, start: start, end: due, allDay: true,
         reminderMinutes: reminderMinutes);

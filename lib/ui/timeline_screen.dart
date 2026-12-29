@@ -412,7 +412,7 @@ Future<void> _shareSchedule(BuildContext context, {required List<_Item> items, r
       labelStyle: labelStyle,
     ).paint(canvas, Size(chartWidth, chartHeight));
     canvas.restore();
-    text('Dibuat dengan Hihu Lomba', Offset(16, height - 26), subStyle, 300);
+    text('Dibuat dengan Ngambisyuk', Offset(16, height - 26), subStyle, 300);
     final image = await recorder.endRecording().toImage((width * scale).ceil(), (height * scale).ceil());
     final data = await image.toByteData(format: ui.ImageByteFormat.png);
     image.dispose();

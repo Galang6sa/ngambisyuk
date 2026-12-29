@@ -110,12 +110,12 @@ class TugasWidget : AppWidgetProvider() {
         private fun optText(json: JSONObject, key: String): String? =
             if (json.has(key) && !json.isNull(key)) json.optString(key).ifEmpty { null } else null
 
-        // Membuka app langsung ke lomba (dan tugasnya) lewat link hihulomba://lomba.
+        // Membuka app langsung ke lomba (dan tugasnya) lewat link ngambisyuk://lomba.
         private fun openIntent(context: Context, cardId: String?, taskId: String?, request: Int): PendingIntent? {
             val intent: Intent = if (cardId == null) {
                 context.packageManager.getLaunchIntentForPackage(context.packageName) ?: return null
             } else {
-                var link = "hihulomba://lomba?id=" + Uri.encode(cardId)
+                var link = "ngambisyuk://lomba?id=" + Uri.encode(cardId)
                 if (taskId != null) link += "&tugas=" + Uri.encode(taskId)
                 Intent(Intent.ACTION_VIEW, Uri.parse(link))
                     .setClass(context, MainActivity::class.java)
@@ -129,7 +129,7 @@ class TugasWidget : AppWidgetProvider() {
         private fun build(context: Context, maxRows: Int): RemoteViews {
             val views = RemoteViews(context.packageName, R.layout.hihu_widget)
             var heading = "Tugasku"
-            var empty = "Buka Hihu Lomba untuk memuat tugas"
+            var empty = "Buka Ngambisyuk untuk memuat tugas"
             var late = 0
             var stage: Row? = null
             val rows = ArrayList<Row>()

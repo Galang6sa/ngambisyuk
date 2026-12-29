@@ -12,7 +12,7 @@ import 'app_events.dart';
 /// Link yang dibagikan berbentuk halaman GitHub Pages
 ///   https://<pemilik>.github.io/<repo>/gabung/?k=<kode atau token>
 /// (dari docs/gabung/index.html). Halaman itu membuka app lewat
-///   hihulomba://gabung?k=<kode>
+///   ngambisyuk://gabung?k=<kode>
 /// dan tetap menampilkan kodenya untuk diketik manual. GitHub Pages perlu
 /// dinyalakan sekali (lihat README); tanpanya, kode tetap bisa diketik.
 
@@ -34,7 +34,7 @@ String? privacyLink() {
 String inviteMessage({required String what, required String codeOrToken}) {
   final link = inviteLink(codeOrToken);
   return [
-    'Gabung $what di Hihu Lomba.',
+    'Gabung $what di Ngambisyuk.',
     if (link != null) 'Buka: $link',
     'Atau di app: tombol + > Gabung, lalu masukkan $codeOrToken',
   ].join('\n');
@@ -46,21 +46,21 @@ Future<bool> shareToWhatsApp(String text) =>
 
 StreamSubscription<Uri>? _links;
 
-/// Mendengarkan link `hihulomba://gabung?k=...` (termasuk link yang membuka
+/// Mendengarkan link `ngambisyuk://gabung?k=...` (termasuk link yang membuka
 /// app). Kodenya diteruskan ke [pendingJoinCode] untuk dikonfirmasi pengguna.
-/// Link `hihulomba://lomba?id=...` dari widget membuka lomba itu.
+/// Link `ngambisyuk://lomba?id=...` dari widget membuka lomba itu.
 void startLinkListener() {
   if (_links != null) return;
   try {
     _links = AppLinks().uriLinkStream.listen(
       (uri) {
         final code = uri.queryParameters['k'];
-        if (uri.scheme == 'hihulomba' && uri.host == 'gabung' && code != null && code.trim().isNotEmpty) {
+        if (uri.scheme == 'ngambisyuk' && uri.host == 'gabung' && code != null && code.trim().isNotEmpty) {
           pendingJoinCode.value = code.trim();
         }
-        // Dari widget layar utama: hihulomba://lomba?id=CARD&tugas=TASK (hanya dari app sendiri).
+        // Dari widget layar utama: ngambisyuk://lomba?id=CARD&tugas=TASK (hanya dari app sendiri).
         final cardId = uri.queryParameters['id'];
-        if (uri.scheme == 'hihulomba' && uri.host == 'lomba' && cardId != null && cardId.isNotEmpty) {
+        if (uri.scheme == 'ngambisyuk' && uri.host == 'lomba' && cardId != null && cardId.isNotEmpty) {
           final task = uri.queryParameters['tugas'];
           pendingOpenCard.value = OpenTarget(cardId, taskId: task == null || task.isEmpty ? null : task).encode();
         }

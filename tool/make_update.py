@@ -34,7 +34,7 @@ def skip(path: str) -> bool:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("base")
-    ap.add_argument("--judul", default="Update Hihu Lomba")
+    ap.add_argument("--judul", default="Update Ngambisyuk")
     ap.add_argument("--keluar", default="update.md")
     ap.add_argument("--hapus", action="append", default=[],
                     help="file yang juga dihapus walau tidak ada di git (mis. gambar lama buatan script)")

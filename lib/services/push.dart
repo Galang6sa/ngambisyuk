@@ -59,7 +59,7 @@ Future<void> startPush() async {
       final n = message.notification;
       if (n == null) return;
       unawaited(showActivityNotification(
-        title: n.title ?? 'Hihu Lomba',
+        title: n.title ?? 'Ngambisyuk',
         body: n.body ?? '',
         target: _target(message),
         kind: message.data['jenis'] as String?,

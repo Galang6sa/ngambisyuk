@@ -15,7 +15,7 @@ import 'visuals.dart';
 import 'widgets.dart';
 
 /// Menangkap teks yang dibagikan dari aplikasi lain (mis. WhatsApp:
-/// tahan pesan > Bagikan > Hihu Lomba) lalu membuka layar "Simpan ke card".
+/// tahan pesan > Bagikan > Ngambisyuk) lalu membuka layar "Simpan ke card".
 ///
 /// Bekerja baik saat app sedang terbuka (stream) maupun saat app dibuka
 /// karena dibagikan (initial media).

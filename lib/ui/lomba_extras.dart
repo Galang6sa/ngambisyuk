@@ -476,7 +476,7 @@ Future<String> buildLombaSummary(String cardId) async {
     final body = (decision.first['body'] as String? ?? '').replaceAll('\n', ' ');
     buffer.writeln('\nKeputusan terbaru: "${body.length > 160 ? '${body.substring(0, 160)}…' : body}"');
   }
-  buffer.write('\n— dari Hihu Lomba');
+  buffer.write('\n— dari Ngambisyuk');
   return buffer.toString();
 }
 

@@ -173,7 +173,7 @@ class _RecapScreenState extends State<RecapScreen> with TickerProviderStateMixin
       final dir = await getTemporaryDirectory();
       final file = File(p.join(dir.path, '${widget.shareName}.png'));
       await file.writeAsBytes(data.buffer.asUint8List(), flush: true);
-      await SharePlus.instance.share(ShareParams(files: [fs.XFile(file.path, mimeType: 'image/png')], text: 'Recap dari Hihu Lomba'));
+      await SharePlus.instance.share(ShareParams(files: [fs.XFile(file.path, mimeType: 'image/png')], text: 'Recap dari Ngambisyuk'));
     } catch (e) {
       if (mounted) showMessage(context, errorMessage(e));
     } finally {

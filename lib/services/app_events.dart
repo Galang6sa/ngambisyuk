@@ -29,5 +29,5 @@ class OpenTarget {
   }
 }
 
-/// Kode tim atau token undangan dari link `hihulomba://gabung?k=...`.
+/// Kode tim atau token undangan dari link `ngambisyuk://gabung?k=...`.
 final pendingJoinCode = ValueNotifier<String?>(null);

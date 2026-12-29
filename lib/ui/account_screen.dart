@@ -167,7 +167,7 @@ class _AccountScreenState extends State<AccountScreen> with WidgetsBindingObserv
     final status = db.currentStatus;
     final pending = await pendingUploadCount();
     final text = [
-      'Laporan masalah Hihu Lomba',
+      'Laporan masalah Ngambisyuk',
       what.trim(),
       '',
       '--- Info diagnosa ---',
@@ -177,7 +177,7 @@ class _AccountScreenState extends State<AccountScreen> with WidgetsBindingObserv
       'Antrean unggah: ${uploadQueue.jobs.value.length}',
       if (lastUiError != null) 'Error tampilan terakhir: $lastUiError',
     ].join('\n');
-    await SharePlus.instance.share(ShareParams(text: text, subject: 'Laporan masalah Hihu Lomba'));
+    await SharePlus.instance.share(ShareParams(text: text, subject: 'Laporan masalah Ngambisyuk'));
   }
 
   Future<void> _portfolio() async {
