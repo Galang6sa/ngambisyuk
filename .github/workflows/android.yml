@@ -12,7 +12,7 @@
 # diterbitkan sebagai rilis, karena tiap build akan punya tanda tangan berbeda
 # dan tidak bisa meng-update app yang sudah terpasang.
 #
-# Repo kode privat? Isi Variable RELEASE_REPO (mis. namamu/hihu-lomba-rilis, repo
+# Repo kode privat? Isi Variable RELEASE_REPO (mis. namamu/ngambisyuk-rilis, repo
 # publik yang sudah punya minimal 1 commit) dan Secret RELEASE_TOKEN (fine-grained
 # token dengan izin Contents: Read and write ke repo itu). APK lalu terbit di repo
 # publik tersebut, dan cek update di app membaca dari sana.
@@ -137,7 +137,7 @@ jobs:
             sleep $((attempt * 60))
           done
           mkdir -p dist
-          cp build/app/outputs/flutter-apk/app-release.apk "dist/hihu-lomba-${{ steps.version.outputs.tag }}.apk"
+          cp build/app/outputs/flutter-apk/app-release.apk "dist/ngambisyuk-${{ steps.version.outputs.tag }}.apk"
 
       - name: Tanda tangani dengan keystore rilis
         if: env.KEYSTORE_BASE64 != ''
@@ -148,7 +148,7 @@ jobs:
         run: |
           echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
           BT="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
-          APK="dist/hihu-lomba-${{ steps.version.outputs.tag }}.apk"
+          APK="dist/ngambisyuk-${{ steps.version.outputs.tag }}.apk"
           "$BT/apksigner" sign \
             --ks "$RUNNER_TEMP/release.jks" --ks-pass env:KS_PASS \
             --ks-key-alias "$KEY_ALIAS" --key-pass env:KEY_PASS \
@@ -161,7 +161,7 @@ jobs:
       - name: Simpan APK di halaman run
         uses: actions/upload-artifact@v7
         with:
-          name: hihu-lomba-${{ steps.version.outputs.tag }}
+          name: ngambisyuk-${{ steps.version.outputs.tag }}
           path: dist/*.apk
           retention-days: 14
 
@@ -176,7 +176,7 @@ jobs:
           repository: ${{ env.RELEASE_REPO }}
           token: ${{ secrets.RELEASE_TOKEN || github.token }}
           tag_name: ${{ steps.version.outputs.tag }}
-          name: Hihu Lomba ${{ steps.version.outputs.tag }}
+          name: Ngambisyuk ${{ steps.version.outputs.tag }}
           # Di repo rilis terpisah, commit ini tidak ada; biarkan memakai branch utamanya.
           target_commitish: ${{ env.RELEASE_REPO == github.repository && github.sha || '' }}
           files: dist/*.apk
