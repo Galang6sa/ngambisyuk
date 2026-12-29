@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../data/backend.dart';
 import '../data/repositories.dart';
 import '../domain/labels.dart';
+import 'kelas_screen.dart';
 import '../domain/schedule.dart';
 import '../domain/stages.dart';
 import '../update/update_check.dart';
@@ -94,13 +95,14 @@ class _TodayScreenState extends State<TodayScreen> {
                 if (teams.isEmpty) {
                   return ListView(
                     padding: const EdgeInsets.fromLTRB(hPage, 8, hPage, hNavClearance),
-                    children: [...top, const _ReviewQueue(), const Appear(index: 1, child: _Welcome())],
+                    children: [...top, const TodayClass(), const _ReviewQueue(), const Appear(index: 1, child: _Welcome())],
                   );
                 }
                 return ListView(
                   padding: const EdgeInsets.fromLTRB(hPage, 8, hPage, hNavClearance),
                   children: [
                     ...top,
+                    const TodayClass(),
                     Appear(index: 1, child: _Hero(name: name, tasks: tasks, stages: stages, activeCount: activeCount)),
                     // Belum ada lomba berjalan: satu ajakan, bukan tiga bagian kosong.
                     if (activeCount == 0) ...[

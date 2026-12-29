@@ -69,3 +69,13 @@ do $$ begin
   end;
 end $$;
 rollback;
+insert into public.class_announcements (class_id, body) values ('00000000-0000-0000-0000-0000000000c1', 'Halo');
+insert into public.class_attendance (user_id, schedule_id, date)
+  select p.id, s.id, current_date from public.class_schedules s, (select id from public.profiles order by id limit 1) p;
+begin;
+update public.profiles set display_name = 'Pengguna terhapus' where id = (select owner from public.classes where code = 'SINKRON1');
+do $$ begin
+  assert (select count(*) from public.classes k join public.class_members m on m.class_id = k.id and m.user_id = k.owner
+          where k.code = 'SINKRON1') = 1, 'komting harus berpindah';
+end $$;
+rollback;

@@ -30,6 +30,8 @@ streams:
       - SELECT * FROM class_tasks WHERE class_id IN my_classes
       - SELECT * FROM class_schedules WHERE class_id IN my_classes
       - SELECT * FROM personal_todos WHERE user_id = auth.user_id()
+      - SELECT * FROM class_announcements WHERE class_id IN my_classes
+      - SELECT * FROM class_attendance WHERE user_id = auth.user_id()
 
   # Data pribadi: profil sendiri, card yang di-pin, dan keanggotaan sendiri
   # (termasuk yang sudah "keluar", supaya app tahu statusnya).

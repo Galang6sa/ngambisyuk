@@ -40,6 +40,8 @@ final schema = Schema([
     Column.text('room'),
   ]),
   Table('personal_todos', [Column.text('user_id'), Column.text('title'), Column.text('due'), Column.integer('done')]),
+  Table('class_announcements', [Column.text('class_id'), Column.text('body'), Column.text('created_at')]),
+  Table('class_attendance', [Column.text('user_id'), Column.text('schedule_id'), Column.text('date')]),
   Table('class_tasks', [Column.text('class_id'), Column.text('title'), Column.text('due'), Column.text('created_at')]),
   Table('team_members', [
     Column.text('team_id'),
