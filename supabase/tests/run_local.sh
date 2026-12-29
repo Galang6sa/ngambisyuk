@@ -30,6 +30,7 @@ for f in "$ROOT"/supabase/migrations/*.sql; do
   "${PSQL[@]}" -d hihu_test -f "$f"
 done
 "${PSQL[@]}" -d hihu_test -f "$ROOT/supabase/tests/01_rls_test.sql"
+"${PSQL[@]}" -d hihu_test -f "$ROOT/supabase/tests/03_kelas_test.sql"
 
 echo "--- membandingkan aturan sinkron PowerSync dengan RLS ---"
 PSQL_CMD="$(printf '%s\x1f' "${PSQL[@]}")"

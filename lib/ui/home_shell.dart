@@ -1,3 +1,4 @@
+import 'kelas_screen.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -33,16 +34,37 @@ class HomeShell extends StatefulWidget {
   State<HomeShell> createState() => _HomeShellState();
 }
 
-enum _Tab { today, cards, teams }
+enum _Tab { today, cards, teams, kelas }
 
 class _HomeShellState extends State<HomeShell> {
   _Tab _tab = _Tab.today;
   AvailableUpdate? _update;
   bool _menuOpen = false;
 
+  /// Sekali saja: tujuan pemakaian menentukan tab pembuka.
+  Future<void> _askGoal() async {
+    final data = await Pribadi.load();
+    var goal = data['goal'] as String?;
+    if (goal == null && mounted) {
+      goal = await showDialog<String>(
+        context: context,
+        builder: (c) => SimpleDialog(
+          title: const Text('Mau pakai Ngambisyuk untuk apa?'),
+          children: [
+            for (final o in const [('kelas', 'Urusan kelas'), ('pribadi', 'Tugas pribadi'), ('tim', 'Tim dan lomba')])
+              SimpleDialogOption(onPressed: () => Navigator.pop(c, o.$1), child: Text(o.$2)),
+          ],
+        ),
+      );
+      if (goal != null) await Pribadi.save({...data, 'goal': goal});
+    }
+    if (mounted && goal != null && goal != 'tim') setState(() => _tab = _Tab.kelas);
+  }
+
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _askGoal());
     checkForUpdate().then((update) {
       if (mounted && update != null) setState(() => _update = update);
     });
@@ -151,6 +173,7 @@ class _HomeShellState extends State<HomeShell> {
                   ),
                   const CardsScreen(),
                   const TeamsScreen(),
+                  const KelasScreen(),
                 ],
               ),
             ),
@@ -306,8 +329,9 @@ class _FloatingNav extends StatelessWidget {
 
   static const _items = [
     (_Tab.today, 'Hari ini', Icons.today_rounded),
-    (_Tab.cards, 'Lomba', Icons.emoji_events_rounded),
+    (_Tab.cards, 'Proyek', Icons.emoji_events_rounded),
     (_Tab.teams, 'Tim', Icons.groups_rounded),
+    (_Tab.kelas, 'Kelas', Icons.school_rounded),
   ];
 
   @override
